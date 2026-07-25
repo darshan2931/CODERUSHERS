@@ -1,7 +1,20 @@
 """AI Mentor service for personalized learning guidance."""
 import json
-import random
+import os
 from typing import Dict, List, Any, Optional
+
+# Optional LLM imports - Only Mistral and Gemini
+try:
+    import mistralai
+    MISTRAL_AVAILABLE = True
+except ImportError:
+    MISTRAL_AVAILABLE = False
+
+try:
+    import google.generativeai as genai
+    GEMINI_AVAILABLE = True
+except ImportError:
+    GEMINI_AVAILABLE = False
 
 
 class AIMentor:
@@ -9,6 +22,28 @@ class AIMentor:
         self.taxonomy = taxonomy
         self.learner_profile = learner_profile or {}
         self._init_resources()
+        self._init_llm()
+
+    def _init_llm(self):
+        """Initialize LLM clients if API keys are available.
+        Priority: Mistral (primary) -> Gemini (fallback)
+        """
+        self.llm_client = None
+        self.llm_provider = None
+        
+        # Primary: Mistral AI
+        mistral_key = os.getenv("MISTRAL_API_KEY")
+        if mistral_key and MISTRAL_AVAILABLE:
+            self.llm_client = mistralai.Mistral(api_key=mistral_key)
+            self.llm_provider = "mistral"
+        # Fallback: Google Gemini
+        elif os.getenv("GEMINI_API_KEY") and GEMINI_AVAILABLE:
+            genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+            self.llm_client = genai.GenerativeModel('gemini-1.5-pro')
+            self.llm_provider = "gemini"
+        else:
+            self.llm_client = None
+            self.llm_provider = None
 
     def _init_resources(self):
         self.resources = [
@@ -94,8 +129,17 @@ class AIMentor:
             }
         ]
 
-    def get_advice(self, question: str, context: dict = None) -> dict:
+    def get_advice(self, question: str, context: dict = None) -> str:
         user_context = context or self.learner_profile
+        
+        # Try LLM first if available
+        if self.llm_client:
+            try:
+                return self._get_llm_advice(question, user_context)
+            except Exception as e:
+                print(f"LLM error, falling back to rule-based: {e}")
+        
+        # Fallback to rule-based
         advice = self._generate_advice(question, user_context)
         return self._format_advice(advice, user_context)
 
@@ -118,6 +162,86 @@ class AIMentor:
             return self._get_general_security_advice(skills, experience_level)
         else:
             return self._get_default_advice(question, skills, experience_level)
+
+    def _get_llm_advice(self, question: str, user_context: dict) -> str:
+        """Get advice from LLM with user context."""
+        # Build context for LLM
+        skills = self._get_skills_from_context(user_context)
+        skill_names = [s.get("name", "") for s in skills[:10]]
+        experience_level = user_context.get("experience_level", "beginner")
+        target_role = user_context.get("target_role", {})
+        target_role_title = target_role.get("title", "Not specified") if target_role else "Not specified"
+        
+        system_prompt = f"""You are an expert cybersecurity career mentor. Provide personalized, actionable learning guidance.
+
+User Profile:
+- Experience Level: {experience_level}
+- Target Role: {target_role_title}
+- Current Skills: {', '.join(skill_names) if skill_names else 'None identified'}
+- Available Domains: Network Security, Web Security, Cloud Security, DFIR, SOC/SIEM, Threat Hunting, Malware/Reverse Engineering, Software Security
+
+Guidelines:
+1. Be specific and actionable
+2. Reference free resources when possible (YouTube, docs, GitHub)
+3. Suggest concrete next steps, projects, and certifications
+4. Match advice to user's experience level
+5. Keep response concise but comprehensive
+
+Format response as:
+## 🎓 Personalized Learning Advice
+
+Based on your current profile:
+- Experience Level: {experience_level}
+- Target Role: {target_role_title}
+- Skills Identified: {len(skill_names)}
+
+## 🚀 Next Steps:
+1. [specific step]
+2. [specific step]
+3. [specific step]
+
+## 📚 Recommended Resources:
+• **Title** (type) - X hours - URL
+
+## 💼 Suggested Projects:
+• Project 1
+• Project 2
+
+## 🏆 Certification Path:
+• Cert 1
+• Cert 2
+
+💡 Next Action: Let me know what you want to explore next!"""
+
+        user_prompt = f"Question: {question}\n\nPlease provide personalized cybersecurity learning guidance based on my profile above."
+
+        try:
+            if self.llm_provider == "gemini":
+                response = self.llm_client.generate_content(
+                    f"{system_prompt}\n\n{user_prompt}",
+                    generation_config=genai.GenerationConfig(
+                        temperature=0.7,
+                        max_output_tokens=1500,
+                    )
+                )
+                return response.text
+            elif self.llm_provider == "mistral":
+                response = self.llm_client.chat.complete(
+                    model="mistral-small-latest",
+                    messages=[
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt}
+                    ],
+                    temperature=0.7,
+                    max_tokens=1500
+                )
+                return response.choices[0].message.content
+        except Exception as e:
+            raise e
+        
+        # Fallback to rule-based
+        advice = self._generate_advice(question, {**user_context, "skills": json.dumps([s for s in skills])})
+        return self._format_advice(advice, {**user_context, "skills": json.dumps([s for s in skills])})
 
     def _get_skills_from_context(self, context: dict) -> List[dict]:
         skills_json = context.get("skills", "[]")

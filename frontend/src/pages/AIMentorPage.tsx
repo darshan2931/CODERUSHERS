@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { getAIMentorAdvice } from "../services/api";
 
@@ -23,19 +23,6 @@ export default function AIMentorPage() {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [profile, setProfile] = useState<any>(null);
-
-  useEffect(() => {
-    if (user) {
-      getAIMentorAdvice("")
-        .then((data) => {
-          setProfile(data);
-        })
-        .catch((error) => {
-          console.error("Failed to load profile:", error);
-        });
-    }
-  }, [user]);
 
   const handleSend = async () => {
     if (!input.trim()) return;

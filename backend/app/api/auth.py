@@ -1,6 +1,6 @@
 """API endpoints for user authentication."""
 import re
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, Body
 from sqlalchemy.orm import Session
 
 from ..models.database import get_db
@@ -54,6 +54,17 @@ async def login(request: UserLoginRequest, db: Session = Depends(get_db)):
     return TokenResponse(access_token=token, user_id=user.id, username=user.username)
 
 
+@router.get("/auth/me", response_model=UserProfileResponse)
+async def get_me(current_user: User = Depends(get_current_user)):
+    return UserProfileResponse(
+        id=current_user.id,
+        email=current_user.email,
+        username=current_user.username,
+        full_name=current_user.full_name,
+        created_at=current_user.created_at.isoformat(),
+    )
+
+
 @router.get("/ai-mentor/advice-default")
 async def get_ai_mentor_advice_default(
     current_user: User = Depends(get_current_user),
@@ -90,42 +101,7 @@ async def get_ai_mentor_advice_default(
 
 @router.post("/ai-mentor/ask")
 async def ask_ai_mentor(
-    question: str,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    skill_mapper = SkillMapper()
-    generator = PathGenerator(skill_mapper.taxonomy)
-    
-    profile = db.query(LearnerProfile).filter(LearnerProfile.user_id == current_user.id).first()
-    
-    skills = []
-    domain_scores = {}
-    experience_level = "beginner"
-    target_role = None
-    
-    if profile:
-        import json
-        skills = json.loads(profile.skills_json)
-        domain_scores = json.loads(profile.domain_scores_json)
-        experience_level = profile.experience_level
-        if profile.target_role_id:
-            target_role = next((r for r in skill_mapper.taxonomy.get("job_titles", []) if r["id"] == profile.target_role_id), None)
-    
-    learner_profile = {
-        "skills": skills,
-        "domain_scores": domain_scores,
-        "experience_level": experience_level,
-        "target_role": target_role,
-    }
-    
-    mentor = AIMentor(skill_mapper.taxonomy, learner_profile)
-    return mentor.get_advice(question)
-
-
-@router.post("/ai-mentor/ask")
-async def ask_ai_mentor(
-    question: str,
+    question: str = Body(..., embed=True),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):

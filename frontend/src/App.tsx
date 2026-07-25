@@ -1,3 +1,9 @@
+import { BrowserRouter, Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import Upload from './pages/Upload';
 import AIMentorPage from './pages/AIMentorPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
