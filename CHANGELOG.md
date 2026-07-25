@@ -1,31 +1,46 @@
 # Changelog
 
-## v0.1
+## v1.0.0 — PWNDORA Career Mapper
 
-Repository Initialized
+Initial release for BrewingSec CyberDev Summit 2026.
 
-Documentation Added
+### Added
 
-Architecture Designed
-
----
-
-## v0.2
-
-Backend
-
-Frontend
-
-Knowledge Base
+* CV Parser (PDF/DOCX) with spaCy NER
+* ML Skill Mapper with taxonomy.json
+* 4-Tier Learning Path Generator (Skip/Foundation/Primary/Stretch)
+* Radar Chart Visualization (Recharts)
+* JWT Authentication
+* Docker Compose deployment
+* 6-domain skill taxonomy (40+ entries)
+* REST API endpoints
 
 ---
 
-## v0.3
+## v0.1 — Repository Setup
 
-AI Integration
+* Repository initialized
+* Documentation added
+* Architecture designed
 
 ---
 
-## v1.0
+## v0.2 — Development
 
-Hackathon MVP
+* Backend scaffolding
+* Frontend scaffolding
+* Taxonomy design
+
+---
+
+## v0.3 — Integration
+
+* CV Parser implementation
+* Skill Mapper implementation
+* Path Generator implementation
+
+---
+
+## v0.4 — Demo
+
+* BrewingSec CyberDev Summit 2026 submission

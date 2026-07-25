@@ -1,0 +1,651 @@
+{
+  "version": "1.0.0",
+  "domains": [
+    "Web Security",
+    "Network Security",
+    "DFIR",
+    "SOC/SIEM",
+    "Threat Hunting",
+    "Malware/Reverse Engineering"
+  ],
+  "skills": [
+    {
+      "id": "web-001",
+      "name": "Cross-Site Scripting (XSS)",
+      "domain": "Web Security",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["xss-reflected-lab", "xss-stored-lab"],
+      "estimated_hours": 4,
+      "keywords": ["XSS", "cross-site scripting", "DOM manipulation", " reflected XSS", "stored XSS"]
+    },
+    {
+      "id": "web-002",
+      "name": "SQL Injection",
+      "domain": "Web Security",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["sqli-basic-lab", "sqli-advanced-lab"],
+      "estimated_hours": 5,
+      "keywords": ["SQLi", "SQL injection", "blind SQLi", "union-based", "database exploitation"]
+    },
+    {
+      "id": "web-003",
+      "name": "Cross-Site Request Forgery (CSRF)",
+      "domain": "Web Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["web-001"],
+      "labs": ["csrf-token-bypass-lab"],
+      "estimated_hours": 3,
+      "keywords": ["CSRF", "cross-site request forgery", "token bypass", "session hijacking"]
+    },
+    {
+      "id": "web-004",
+      "name": "Server-Side Request Forgery (SSRF)",
+      "domain": "Web Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["web-002"],
+      "labs": ["ssrf-internal-scan-lab"],
+      "estimated_hours": 4,
+      "keywords": ["SSRF", "server-side request forgery", "internal network scan", "cloud metadata"]
+    },
+    {
+      "id": "web-005",
+      "name": "Authentication Bypass",
+      "domain": "Web Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["web-001", "web-002"],
+      "labs": ["auth-bypass-lab", "jwt-attack-lab"],
+      "estimated_hours": 5,
+      "keywords": ["authentication bypass", "brute force", "credential stuffing", "session fixation"]
+    },
+    {
+      "id": "web-006",
+      "name": "File Upload Vulnerabilities",
+      "domain": "Web Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["web-001"],
+      "labs": ["file-upload-bypass-lab"],
+      "estimated_hours": 3,
+      "keywords": ["file upload", "web shell", "unrestricted upload", "MIME type bypass"]
+    },
+    {
+      "id": "web-007",
+      "name": "XML External Entity (XXE)",
+      "domain": "Web Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["web-002"],
+      "labs": ["xxe-injection-lab"],
+      "estimated_hours": 3,
+      "keywords": ["XXE", "XML external entity", "XML injection", "blind XXE"]
+    },
+    {
+      "id": "web-008",
+      "name": "Insecure Direct Object Reference (IDOR)",
+      "domain": "Web Security",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["idor-enumeration-lab"],
+      "estimated_hours": 2,
+      "keywords": ["IDOR", "insecure direct object reference", "object enumeration", "authorization bypass"]
+    },
+    {
+      "id": "web-009",
+      "name": "Remote Code Execution (RCE)",
+      "domain": "Web Security",
+      "difficulty": "advanced",
+      "prerequisites": ["web-002", "web-005"],
+      "labs": ["rce-command-injection-lab"],
+      "estimated_hours": 6,
+      "keywords": ["RCE", "remote code execution", "command injection", "code execution"]
+    },
+    {
+      "id": "net-001",
+      "name": "Packet Analysis with Wireshark",
+      "domain": "Network Security",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["wireshark-capture-lab", "protocol-analysis-lab"],
+      "estimated_hours": 4,
+      "keywords": ["Wireshark", "packet capture", "PCAP", "protocol analysis", "network sniffing"]
+    },
+    {
+      "id": "net-002",
+      "name": "Network Scanning with Nmap",
+      "domain": "Network Security",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["nmap-discovery-lab", "nmap-stealth-scan-lab"],
+      "estimated_hours": 3,
+      "keywords": ["Nmap", "port scanning", "network discovery", "service enumeration", "OS detection"]
+    },
+    {
+      "id": "net-003",
+      "name": "Firewall Configuration",
+      "domain": "Network Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["net-001"],
+      "labs": ["firewall-rules-lab"],
+      "estimated_hours": 4,
+      "keywords": ["firewall", "iptables", "rules", "network filtering", "access control"]
+    },
+    {
+      "id": "net-004",
+      "name": "IDS/IPS Configuration",
+      "domain": "Network Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["net-001", "net-003"],
+      "labs": ["snort-configuration-lab"],
+      "estimated_hours": 5,
+      "keywords": ["IDS", "IPS", "intrusion detection", "Snort", "Suricata", "alert rules"]
+    },
+    {
+      "id": "net-005",
+      "name": "VPN Setup and Analysis",
+      "domain": "Network Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["net-001"],
+      "labs": ["vpn-tunnel-lab"],
+      "estimated_hours": 4,
+      "keywords": ["VPN", "IPSec", "OpenVPN", "tunnel", "encrypted communication"]
+    },
+    {
+      "id": "net-006",
+      "name": "Network Traffic Analysis",
+      "domain": "Network Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["net-001", "net-002"],
+      "labs": ["traffic-anomaly-lab"],
+      "estimated_hours": 5,
+      "keywords": ["traffic analysis", "anomaly detection", "flow analysis", "NetFlow"]
+    },
+    {
+      "id": "net-007",
+      "name": "Man-in-the-Middle Attacks",
+      "domain": "Network Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["net-001", "net-002"],
+      "labs": ["mitm-arp-spoofing-lab"],
+      "estimated_hours": 4,
+      "keywords": ["MITM", "man-in-the-middle", "ARP spoofing", "DNS spoofing", "SSL stripping"]
+    },
+    {
+      "id": "net-008",
+      "name": "Wireless Network Security",
+      "domain": "Network Security",
+      "difficulty": "intermediate",
+      "prerequisites": ["net-002"],
+      "labs": ["wifi-cracking-lab"],
+      "estimated_hours": 4,
+      "keywords": ["wireless", "WiFi", "WPA2", "aircrack-ng", "deauthentication"]
+    },
+    {
+      "id": "net-009",
+      "name": "Network Forensics",
+      "domain": "Network Security",
+      "difficulty": "advanced",
+      "prerequisites": ["net-001", "net-006"],
+      "labs": ["network-forensics-lab"],
+      "estimated_hours": 6,
+      "keywords": ["network forensics", "packet forensics", "evidence collection", "timeline analysis"]
+    },
+    {
+      "id": "dfir-001",
+      "name": "Disk Forensics",
+      "domain": "DFIR",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["disk-imaging-lab", "file-recovery-lab"],
+      "estimated_hours": 5,
+      "keywords": ["disk forensics", "forensic imaging", "file recovery", "Autopsy", "FTK"]
+    },
+    {
+      "id": "dfir-002",
+      "name": "Memory Analysis",
+      "domain": "DFIR",
+      "difficulty": "intermediate",
+      "prerequisites": ["dfir-001"],
+      "labs": ["volatility-memory-lab"],
+      "estimated_hours": 5,
+      "keywords": ["memory forensics", "Volatility", "RAM analysis", "memory dump", "process analysis"]
+    },
+    {
+      "id": "dfir-003",
+      "name": "Log Analysis",
+      "domain": "DFIR",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["log-analysis-lab", "windows-event-logs-lab"],
+      "estimated_hours": 4,
+      "keywords": ["log analysis", "event logs", "syslog", "Windows Event Log", "log correlation"]
+    },
+    {
+      "id": "dfir-004",
+      "name": "Incident Response Process",
+      "domain": "DFIR",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["ir-playbook-lab"],
+      "estimated_hours": 3,
+      "keywords": ["incident response", "IR process", "NIST", "SANS", "playbook"]
+    },
+    {
+      "id": "dfir-005",
+      "name": "Malware Analysis Basics",
+      "domain": "DFIR",
+      "difficulty": "intermediate",
+      "prerequisites": ["dfir-001", "dfir-002"],
+      "labs": ["malware-sandbox-lab"],
+      "estimated_hours": 5,
+      "keywords": ["malware analysis", "sandbox", "static analysis", "dynamic analysis"]
+    },
+    {
+      "id": "dfir-006",
+      "name": "Timeline Analysis",
+      "domain": "DFIR",
+      "difficulty": "intermediate",
+      "prerequisites": ["dfir-001", "dfir-003"],
+      "labs": ["timeline-analysis-lab"],
+      "estimated_hours": 4,
+      "keywords": ["timeline analysis", "super timeline", "artifact analysis", "reconstruction"]
+    },
+    {
+      "id": "dfir-007",
+      "name": "Registry Forensics",
+      "domain": "DFIR",
+      "difficulty": "intermediate",
+      "prerequisites": ["dfir-001"],
+      "labs": ["registry-analysis-lab"],
+      "estimated_hours": 4,
+      "keywords": ["registry forensics", "Windows registry", "registry analysis", "artifact extraction"]
+    },
+    {
+      "id": "dfir-008",
+      "name": "Email Forensics",
+      "domain": "DFIR",
+      "difficulty": "intermediate",
+      "prerequisites": ["dfir-001"],
+      "labs": ["email-forensics-lab"],
+      "estimated_hours": 4,
+      "keywords": ["email forensics", "header analysis", "phishing investigation", "email artifacts"]
+    },
+    {
+      "id": "dfir-009",
+      "name": "Cloud Forensics",
+      "domain": "DFIR",
+      "difficulty": "advanced",
+      "prerequisites": ["dfir-001", "dfir-002"],
+      "labs": ["cloud-forensics-lab"],
+      "estimated_hours": 6,
+      "keywords": ["cloud forensics", "AWS", "Azure", "GCP", "cloud artifact collection"]
+    },
+    {
+      "id": "soc-001",
+      "name": "SIEM Fundamentals",
+      "domain": "SOC/SIEM",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["siem-setup-lab", "log-ingestion-lab"],
+      "estimated_hours": 4,
+      "keywords": ["SIEM", "Splunk", "ELK", "log management", "event correlation"]
+    },
+    {
+      "id": "soc-002",
+      "name": "Log Correlation",
+      "domain": "SOC/SIEM",
+      "difficulty": "intermediate",
+      "prerequisites": ["soc-001"],
+      "labs": ["log-correlation-lab"],
+      "estimated_hours": 5,
+      "keywords": ["log correlation", "event correlation", "pattern matching", "alert generation"]
+    },
+    {
+      "id": "soc-003",
+      "name": "Alert Triage",
+      "domain": "SOC/SIEM",
+      "difficulty": "beginner",
+      "prerequisites": ["soc-001"],
+      "labs": ["alert-triage-lab"],
+      "estimated_hours": 4,
+      "keywords": ["alert triage", "alert handling", "priority assessment", "false positive"]
+    },
+    {
+      "id": "soc-004",
+      "name": "Splunk Query Language (SPL)",
+      "domain": "SOC/SIEM",
+      "difficulty": "intermediate",
+      "prerequisites": ["soc-001"],
+      "labs": ["splunk-queries-lab", "splunk-dashboards-lab"],
+      "estimated_hours": 6,
+      "keywords": ["Splunk", "SPL", "search queries", "reports", "dashboards"]
+    },
+    {
+      "id": "soc-005",
+      "name": "ELK Stack",
+      "domain": "SOC/SIEM",
+      "difficulty": "intermediate",
+      "prerequisites": ["soc-001"],
+      "labs": ["elk-setup-lab", "kibana-visualization-lab"],
+      "estimated_hours": 5,
+      "keywords": ["ELK", "Elasticsearch", "Logstash", "Kibana", "visualization"]
+    },
+    {
+      "id": "soc-006",
+      "name": "SOC Operations",
+      "domain": "SOC/SIEM",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["soc-workflow-lab"],
+      "estimated_hours": 3,
+      "keywords": ["SOC", "security operations", "workflow", "escalation", "documentation"]
+    },
+    {
+      "id": "soc-007",
+      "name": "Threat Intelligence Integration",
+      "domain": "SOC/SIEM",
+      "difficulty": "intermediate",
+      "prerequisites": ["soc-001", "soc-003"],
+      "labs": ["ti-integration-lab"],
+      "estimated_hours": 5,
+      "keywords": ["threat intelligence", "IOC", "STIX", "TAXII", "TI feeds"]
+    },
+    {
+      "id": "soc-008",
+      "name": "Case Management",
+      "domain": "SOC/SIEM",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "labs": ["case-management-lab"],
+      "estimated_hours": 2,
+      "keywords": ["case management", "ticketing", "documentation", "evidence tracking"]
+    },
+    {
+      "id": "soc-009",
+      "name": "Playbook Development",
+      "domain": "SOC/SIEM",
+      "difficulty": "intermediate",
+      "prerequisites": ["soc-001", "soc-003", "soc-006"],
+      "labs": ["playbook-development-lab"],
+      "estimated_hours": 5,
+      "keywords": ["playbook", "automation", "response procedures", "standard operating procedures"]
+    },
+    {
+      "id": "hunt-001",
+      "name": "IOC Analysis",
+      "domain": "Threat Hunting",
+      "difficulty": "intermediate",
+      "prerequisites": ["soc-001"],
+      "labs": ["ioc-analysis-lab"],
+      "estimated_hours": 4,
+      "keywords": ["IOC", "indicator of compromise", "IOA", "indicator of attack"]
+    },
+    {
+      "id": "hunt-002",
+      "name": "MITRE ATT&CK Framework",
+      "domain": "Threat Hunting",
+      "difficulty": "intermediate",
+      "prerequisites": ["hunt-001"],
+      "labs": ["mitre-mapping-lab"],
+      "estimated_hours": 5,
+      "keywords": ["MITRE ATT&CK", "tactics", "techniques", "procedures", "TTPs"]
+    },
+    {
+      "id": "hunt-003",
+      "name": "Behavioral Analysis",
+      "domain": "Threat Hunting",
+      "difficulty": "intermediate",
+      "prerequisites": ["hunt-001", "dfir-003"],
+      "labs": ["behavioral-analysis-lab"],
+      "estimated_hours": 5,
+      "keywords": ["behavioral analysis", "user behavior", "anomaly detection", "baseline"]
+    },
+    {
+      "id": "hunt-004",
+      "name": "Hypothesis-Driven Hunting",
+      "domain": "Threat Hunting",
+      "difficulty": "advanced",
+      "prerequisites": ["hunt-001", "hunt-002"],
+      "labs": ["hypothesis-hunting-lab"],
+      "estimated_hours": 6,
+      "keywords": ["hypothesis", "threat hunting", "proactive hunting", "data-driven"]
+    },
+    {
+      "id": "hunt-005",
+      "name": "Endpoint Detection & Response (EDR)",
+      "domain": "Threat Hunting",
+      "difficulty": "intermediate",
+      "prerequisites": ["hunt-001"],
+      "labs": ["edr-analysis-lab"],
+      "estimated_hours": 5,
+      "keywords": ["EDR", "endpoint detection", "CrowdStrike", "Carbon Black", "response"]
+    },
+    {
+      "id": "hunt-006",
+      "name": "Network Traffic Threat Hunting",
+      "domain": "Threat Hunting",
+      "difficulty": "advanced",
+      "prerequisites": ["net-001", "hunt-001"],
+      "labs": ["network-threat-hunt-lab"],
+      "estimated_hours": 6,
+      "keywords": ["network hunting", "traffic analysis", "C2 detection", "beacon detection"]
+    },
+    {
+      "id": "hunt-007",
+      "name": "Threat Intelligence Platforms",
+      "domain": "Threat Hunting",
+      "difficulty": "intermediate",
+      "prerequisites": ["hunt-001"],
+      "labs": ["tip-lab"],
+      "estimated_hours": 4,
+      "keywords": ["TIP", "threat intelligence platform", "MISP", "OpenCTI"]
+    },
+    {
+      "id": "hunt-008",
+      "name": "Deception Technology",
+      "domain": "Threat Hunting",
+      "difficulty": "advanced",
+      "prerequisites": ["hunt-001", "hunt-003"],
+      "labs": ["honeypot-deployment-lab"],
+      "estimated_hours": 5,
+      "keywords": ["deception", "honeypot", "honeytoken", "decoy"]
+    },
+    {
+      "id": "mal-001",
+      "name": "Static Malware Analysis",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "intermediate",
+      "prerequisites": ["dfir-005"],
+      "labs": ["static-analysis-lab"],
+      "estimated_hours": 5,
+      "keywords": ["static analysis", "disassembly", "PE analysis", "strings", "imports"]
+    },
+    {
+      "id": "mal-002",
+      "name": "Dynamic Malware Analysis",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "intermediate",
+      "prerequisites": ["mal-001"],
+      "labs": ["dynamic-analysis-lab", "sandbox-lab"],
+      "estimated_hours": 5,
+      "keywords": ["dynamic analysis", "sandbox", "behavior monitoring", "API monitoring"]
+    },
+    {
+      "id": "mal-003",
+      "name": "x86 Assembly Basics",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "labs": ["assembly-fundamentals-lab"],
+      "estimated_hours": 8,
+      "keywords": ["x86", "assembly", "registers", "stack", "calling conventions"]
+    },
+    {
+      "id": "mal-004",
+      "name": "Reverse Engineering with Ghidra",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "intermediate",
+      "prerequisites": ["mal-001", "mal-003"],
+      "labs": ["ghidra-reverse-engineering-lab"],
+      "estimated_hours": 6,
+      "keywords": ["Ghidra", "reverse engineering", "decompiler", "disassembly"]
+    },
+    {
+      "id": "mal-005",
+      "name": "YARA Rule Writing",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "intermediate",
+      "prerequisites": ["mal-001"],
+      "labs": ["yara-rule-development-lab"],
+      "estimated_hours": 4,
+      "keywords": ["YARA", "malware detection", "pattern matching", "signatures"]
+    },
+    {
+      "id": "mal-006",
+      "name": "Shellcode Analysis",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "advanced",
+      "prerequisites": ["mal-001", "mal-003"],
+      "labs": ["shellcode-analysis-lab"],
+      "estimated_hours": 6,
+      "keywords": ["shellcode", "payload", "exploit", "injection"]
+    },
+    {
+      "id": "mal-007",
+      "name": "Ransomware Analysis",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "advanced",
+      "prerequisites": ["mal-001", "mal-002"],
+      "labs": ["ransomware-analysis-lab"],
+      "estimated_hours": 7,
+      "keywords": ["ransomware", "encryption", "payment", "decryption"]
+    },
+    {
+      "id": "mal-008",
+      "name": "Network Packet Analysis for Malware",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "advanced",
+      "prerequisites": ["mal-002", "net-001"],
+      "labs": ["malware-network-analysis-lab"],
+      "estimated_hours": 5,
+      "keywords": ["C2 communication", "network indicators", "packet capture", "protocol analysis"]
+    },
+    {
+      "id": "mal-009",
+      "name": "Anti-Analysis Techniques",
+      "domain": "Malware/Reverse Engineering",
+      "difficulty": "advanced",
+      "prerequisites": ["mal-001", "mal-002"],
+      "labs": ["anti-analysis-bypass-lab"],
+      "estimated_hours": 5,
+      "keywords": ["anti-analysis", "anti-VM", "obfuscation", "packing", "evasion"]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-001",
+      "name": "CEH",
+      "full_name": "Certified Ethical Hacker",
+      "domains": ["Web Security", "Network Security"],
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "cert-002",
+      "name": "OSCP",
+      "full_name": "Offensive Security Certified Professional",
+      "domains": ["Web Security", "Network Security"],
+      "difficulty": "advanced"
+    },
+    {
+      "id": "cert-003",
+      "name": "GCFA",
+      "full_name": "GIAC Certified Forensic Analyst",
+      "domains": ["DFIR"],
+      "difficulty": "advanced"
+    },
+    {
+      "id": "cert-004",
+      "name": "Splunk Core Certified User",
+      "full_name": "Splunk Core Certified User",
+      "domains": ["SOC/SIEM"],
+      "difficulty": "beginner"
+    },
+    {
+      "id": "cert-005",
+      "name": "GCIH",
+      "full_name": "GIAC Certified Incident Handler",
+      "domains": ["DFIR", "SOC/SIEM"],
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "cert-006",
+      "name": "GNFA",
+      "full_name": "GIAC Network Forensic Analyst",
+      "domains": ["Network Security", "DFIR"],
+      "difficulty": "advanced"
+    },
+    {
+      "id": "cert-007",
+      "name": "GREM",
+      "full_name": "GIAC Reverse Engineering Malware",
+      "domains": ["Malware/Reverse Engineering"],
+      "difficulty": "advanced"
+    },
+    {
+      "id": "cert-008",
+      "name": "CompTIA Security+",
+      "full_name": "CompTIA Security+",
+      "domains": ["Network Security", "SOC/SIEM"],
+      "difficulty": "beginner"
+    }
+  ],
+  "job_titles": [
+    {
+      "id": "role-001",
+      "title": "SOC Analyst",
+      "primary_domain": "SOC/SIEM",
+      "secondary_domains": ["DFIR", "Threat Hunting"],
+      "required_skills": ["soc-001", "soc-002", "soc-003"],
+      "experience_level": "entry"
+    },
+    {
+      "id": "role-002",
+      "title": "Penetration Tester",
+      "primary_domain": "Web Security",
+      "secondary_domains": ["Network Security"],
+      "required_skills": ["web-001", "web-002", "net-002"],
+      "experience_level": "intermediate"
+    },
+    {
+      "id": "role-003",
+      "title": "Incident Responder",
+      "primary_domain": "DFIR",
+      "secondary_domains": ["SOC/SIEM"],
+      "required_skills": ["dfir-001", "dfir-002", "dfir-004"],
+      "experience_level": "intermediate"
+    },
+    {
+      "id": "role-004",
+      "title": "Threat Hunter",
+      "primary_domain": "Threat Hunting",
+      "secondary_domains": ["SOC/SIEM", "DFIR"],
+      "required_skills": ["hunt-001", "hunt-002", "hunt-003"],
+      "experience_level": "advanced"
+    },
+    {
+      "id": "role-005",
+      "title": "Malware Analyst",
+      "primary_domain": "Malware/Reverse Engineering",
+      "secondary_domains": ["DFIR"],
+      "required_skills": ["mal-001", "mal-002", "mal-003"],
+      "experience_level": "advanced"
+    },
+    {
+      "id": "role-006",
+      "title": "Security Engineer",
+      "primary_domain": "Network Security",
+      "secondary_domains": ["SOC/SIEM", "Web Security"],
+      "required_skills": ["net-003", "net-004", "soc-001"],
+      "experience_level": "intermediate"
+    }
+  ]
+}

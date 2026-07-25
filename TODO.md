@@ -1,167 +1,164 @@
-# TODO
+# TODO — PWNDORA Career Mapper
 
 > Tasks organized by development phase and team role.
+> Track: T-01 CIPL — Career Intelligence & Personalized Learning
+> Competition: BrewingSec CyberDev Summit 2026
 
 ---
 
 ## Phase 1 — Foundation
 
-*Repository, Documentation, Knowledge Base*
+*Repository, Documentation, Taxonomy Design*
 
 ### Shrovan (Backend Architect)
 
-- [x] Set up repository structure & branch protection rules
-- [x] Configure CI/CD pipelines (GitHub Actions): lint, typecheck, test
-- [x] Finalize backend directory layout and module conventions
-- [x] Create `.env.example` with all required variables
-- [x] Set up Docker Compose with hot-reload volumes
-- [x] Write `Dockerfile` for backend (Python 3.12 slim)
-- [x] Write `Dockerfile` for frontend (Node multi-stage)
+- [ ] Set up repository structure & branch protection rules
+- [ ] Configure CI/CD pipelines (GitHub Actions): lint, typecheck, test
+- [ ] Finalize backend directory layout and module conventions
+- [ ] Create `.env.example` with all required variables
+- [ ] Set up Docker Compose with hot-reload volumes
+- [ ] Write `Dockerfile` for backend (Python 3.12 slim)
+- [ ] Write `Dockerfile` for frontend (Node multi-stage)
 
 ### Jaishree (Backend Developer)
 
-- [ ] Design and write knowledge base YAML schemas:
-  - [ ] `knowledge/roles/` — cybersecurity role definitions
-  - [ ] `knowledge/skills/` — skill taxonomy with prerequisites & categories
-  - [ ] `knowledge/projects/` — project catalog with difficulty & skill mapping
-  - [ ] `knowledge/certifications/` — certification mappings to roles & skills
-  - [ ] `knowledge/resources/` — curated learning resources per skill
-- [ ] Implement `backend/knowledge/` loader to read and validate YAML files
-- [ ] Write knowledge validation script (`scripts/validate_knowledge.py`)
+- [ ] Design and implement `taxonomy.json` schema:
+  - [ ] Web Security domain (8+ entries)
+  - [ ] Network Security domain (8+ entries)
+  - [ ] DFIR domain (8+ entries)
+  - [ ] SOC/SIEM domain (8+ entries)
+  - [ ] Threat Hunting domain (8+ entries)
+  - [ ] Malware/Reverse Engineering domain (8+ entries)
+- [ ] Implement taxonomy loader to read and validate JSON
+- [ ] Write taxonomy validation script
 
-### Darshan (AI Engineer)
+### Darshan (NLP/ML Engineer)
 
-- [x] Refine Mistral prompt templates in `backend/ai/prompts/`
-- [x] Implement proper `ResponseValidator.validate_no_hallucinations()` logic
-- [x] Write prompt evaluation tests (edge cases, malformed responses)
+- [ ] Set up spaCy NER pipeline with `en_core_web_sm` model
+- [ ] Design cybersecurity entity recognition patterns
+- [ ] Create skill extraction test fixtures (sample CVs)
+- [ ] Write NLP extraction accuracy benchmarks
 
 ### Athira (Frontend Engineer)
 
-- [x] Scaffold Next.js `app/` directory with layout and global styles
-- [x] Set up Tailwind theme (colors, fonts, spacing) aligned with brand
-- [x] Create shared UI primitives: Button, Input, Card, Badge, Modal
-- [x] Set up path aliases (`@/components`, `@/lib`, etc.)
-- [x] Configure Vitest with test utilities and helpers
-- [x] Write landing page (`/`) with hero, features, and CTA
+- [ ] Scaffold React project with Vite
+- [ ] Set up Tailwind theme aligned with PWNDORA branding
+- [ ] Create shared UI primitives: Button, Input, Card, Badge, Modal
+- [ ] Set up path aliases (`@/components`, `@/lib`, etc.)
+- [ ] Configure Vitest with test utilities
 
 ---
 
 ## Phase 2 — Backend Core
 
-*Career Engine, Resume Parser, API Layer*
+*CV Parser, Skill Mapper, Path Generator*
 
 ### Shrovan (Backend Architect)
 
-- [x] Create `app/main.py` — FastAPI app factory with CORS, middleware, exception handlers
-- [x] Implement Pydantic schemas in `schemas/`:
-  - [x] `CareerAnalysisRequest` / `CareerAnalysisResponse`
-  - [x] `ResumeUploadResponse`
-  - [x] `RoadmapResponse`
-  - [x] `MentorRequest` / `MentorResponse`
-  - [x] `HealthResponse`
-- [x] Wire up router registration in `app/main.py`
-- [x] Set up Alembic and generate initial migration
-- [x] Add `chat_history` and `knowledge_cache` tables to SQLAlchemy models
+- [ ] Create `app/main.py` — FastAPI app factory with CORS, middleware, exception handlers
+- [ ] Implement JWT authentication module:
+  - [ ] Token creation and validation
+  - [ ] Auth middleware
+  - [ ] Protected route decorators
+- [ ] Implement Pydantic schemas:
+  - [ ] `CVParseRequest` / `CVParseResponse`
+  - [ ] `LearnerPathRequest` / `LearnerPathResponse`
+  - [ ] `HealthResponse`
+- [ ] Wire up router registration in `app/main.py`
 
 ### Jaishree (Backend Developer)
 
-- [ ] Implement `ResumeService`:
-  - [ ] PDF parsing with `pdfminer.six`
-  - [ ] DOCX parsing with `python-docx`
-  - [ ] Skill extraction via keyword matching against knowledge base
-  - [ ] Project/certification/experience detection
-- [ ] Implement `CareerService`:
-  - [ ] Skill matching between user profile and target role
-  - [ ] Readiness score calculation
-  - [ ] Gap analysis & learning priority ranking
-- [ ] Implement `RoadmapService`:
-  - [ ] Skill dependency resolution (prerequisite ordering)
-  - [ ] Weekly study plan generation
-  - [ ] Estimated completion timeline
-  - [ ] Project mapping per skill
-- [ ] Implement `RecommendationService`:
-  - [ ] Project recommendations based on skill gaps
-  - [ ] Certification recommendations based on target career
+- [ ] Implement `CVParser`:
+  - [ ] PDF parsing with PyMuPDF
+  - [ ] DOCX parsing with python-docx
+  - [ ] Text extraction and preprocessing
+  - [ ] File validation (size, type)
+- [ ] Implement `SkillMapper`:
+  - [ ] Extract skills from parsed CV text
+  - [ ] Match skills against taxonomy.json
+  - [ ] Calculate domain proficiency scores
+  - [ ] Map certifications to domains
+- [ ] Implement `PathGenerator`:
+  - [ ] 4-tier classification: Skip, Foundation, Primary Path, Stretch
+  - [ ] Skill dependency resolution
+  - [ ] Estimated hours calculation
+  - [ ] Target role identification
 
-### Darshan (AI Engineer)
+### Darshan (NLP/ML Engineer)
 
-- [x] Integrate AI enrichment into skill extraction (LLM-based extraction fallback)
-- [x] Build AI-powered career explanation endpoint
-- [x] Build AI mentor chat endpoint with conversation context
+- [ ] Build spaCy NER custom pipeline for cybersecurity entities:
+  - [ ] Technical skills (Splunk, Wireshark, Nmap, etc.)
+  - [ ] Certifications (CEH, OSCP, GCFA, etc.)
+  - [ ] Job titles (SOC Analyst, Penetration Tester, etc.)
+  - [ ] Experience duration extraction
+- [ ] Implement skill confidence scoring
+- [ ] Handle edge cases: missing data, ambiguous skills, nested experience
+- [ ] Write NLP unit tests with fixture CVs
 
 ### Athira (Frontend Engineer)
 
-- [x] Build Resume Upload page (`/upload`)
-  - [x] File drag-and-drop zone
-  - [x] Upload progress indicator
-  - [x] Manual skill entry fallback
-- [x] Build Career Assessment page (`/assess`)
-  - [x] Career selector dropdown
-  - [x] Weekly hours input
-  - [x] Results summary card
+- [ ] Build CV Upload page (`/upload`)
+  - [ ] File drag-and-drop zone
+  - [ ] Upload progress indicator
+  - [ ] File type validation (PDF/DOCX only)
+  - [ ] Manual skill entry fallback
+- [ ] Build Radar Chart component using Recharts
+  - [ ] 6-domain spider chart
+  - [ ] Interactive tooltips
+  - [ ] Responsive sizing
 
 ---
 
 ## Phase 3 — API & Integration
 
-*Route Handlers, Frontend-Backend Wiring, Roadmap UI*
+*Route Handlers, Frontend-Backend Wiring, Dashboard*
 
 ### Shrovan (Backend Architect)
 
-- [x] Implement all API route handlers in `api/`:
-  - [x] `GET /health` — health check
-  - [x] `POST /api/v1/career/analyze` — full career analysis
-  - [x] `GET /api/v1/careers` — list all careers
-  - [x] `GET /api/v1/projects?skill=` — filter projects
-  - [x] `POST /api/v1/mentor/chat` — AI mentor conversation
-  - [x] `POST /api/v1/resume/upload` — resume parsing
-  - [x] `GET /api/v1/roadmap/{id}` — retrieve stored roadmap
-- [x] Add request rate limiting & input validation
-- [x] Add structured logging middleware
+- [ ] Implement API route handlers:
+  - [ ] `POST /api/parse-cv` — CV parsing endpoint
+  - [ ] `GET /api/learner-path/{user_id}` — Learning path retrieval
+  - [ ] `GET /health` — Health check
+  - [ ] `POST /api/auth/token` — JWT token generation
+- [ ] Add request rate limiting & input validation
+- [ ] Add structured logging middleware
+- [ ] Implement CORS for frontend integration
 
 ### Jaishree (Backend Developer)
 
 - [ ] Write backend unit tests:
-  - [ ] Domain model tests
-  - [ ] Service layer tests (mocked repos)
-  - [ ] Knowledge loader tests
-  - [ ] Resume parser tests (sample PDF/DOCX fixtures)
+  - [ ] CV parser tests (sample PDF/DOCX fixtures)
+  - [ ] Skill mapper tests (taxonomy matching)
+  - [ ] Path generator tests (4-tier classification)
+  - [ ] Taxonomy loader tests
 - [ ] Write backend integration tests:
-  - [ ] API endpoint tests (using `TestClient`)
-  - [ ] Database CRUD tests
+  - [ ] API endpoint tests (using TestClient)
+  - [ ] End-to-end CV parsing flow
 
-### Darshan (AI Engineer)
+### Darshan (NLP/ML Engineer)
 
-- [x] Write AI service unit tests:
-  - [x] Prompt builder output verification
-  - [x] Response validation edge cases
-  - [x] Mocked Mistral API tests
-- [x] Add confidence scoring to AI explanations
+- [ ] Write NLP service unit tests:
+  - [ ] Skill extraction accuracy
+  - [ ] Certification recognition
+  - [ ] Experience duration parsing
+  - [ ] Edge case handling
+- [ ] Optimize spaCy pipeline performance
+- [ ] Add fallback patterns for unrecognized skills
+- [ ] Document NLP extraction logic
 
 ### Athira (Frontend Engineer)
 
-- [x] Build Dashboard page (`/dashboard`)
-  - [x] Readiness score gauge
-  - [x] Skill match / gap breakdown chart
-  - [x] Quick action cards
-- [x] Build Roadmap page (`/roadmap`)
-  - [x] Timeline view of weekly steps
-  - [x] Skill dependency graph
-  - [x] Project cards linked to each step
-  - [x] Progress tracking (planned vs completed)
-- [x] Build Mentor Chat page (`/mentor`)
-  - [x] Chat message list
-  - [x] Input bar with send
-  - [x] Suggested questions carousel
-- [x] Build Career Explorer page (`/explore`)
-  - [x] Career cards with readiness indicators
-  - [x] Skill comparison view
-- [x] Connect all frontend pages to backend API
-- [x] Write frontend component tests:
-  - [x] CareerCard, SkillCard, ProjectCard
-  - [x] RoadmapTimeline
-  - [x] ChatWindow
-  - [x] ResumeUpload
+- [ ] Build Dashboard page (`/dashboard`)
+  - [ ] Radar chart integration
+  - [ ] Learner profile summary
+  - [ ] Target role display
+  - [ ] Quick action cards
+- [ ] Build Learning Path page (`/path`)
+  - [ ] 4-tier path display (Skip/Foundation/Primary/Stretch)
+  - [ ] Lab cards with estimated hours
+  - [ ] Skill gap visualization
+- [ ] Connect all frontend pages to backend API
+- [ ] Write frontend component tests
 
 ---
 
@@ -171,82 +168,99 @@
 
 ### Shrovan (Backend Architect)
 
-- [x] Set up Vercel deployment for frontend
-- [x] Set up Docker-based deployment for backend
-- [x] Configure managed PostgreSQL (Supabase / Neon / RDS)
-- [x] Add health check endpoints for container orchestration
-- [x] Configure secrets in deployment environment
+- [ ] Set up docker-compose full-stack deployment
+- [ ] Add health check endpoints for container orchestration
+- [ ] Configure secrets in deployment environment
+- [ ] Optimize API response times
+- [ ] Add request/response logging
 
 ### Jaishree (Backend Developer)
 
-- [ ] Performance optimize knowledge base queries (caching layer)
-- [ ] Add request/response logging
+- [ ] Performance optimize taxonomy queries
 - [ ] Error handling refinement (structured error responses)
-- [ ] Finalize Alembic migrations for production schema
+- [ ] Finalize data models for production
+- [ ] Generate API documentation via FastAPI auto-docs
 
-### Darshan (AI Engineer)
+### Darshan (NLP/ML Engineer)
 
-- [x] Tune Mistral prompts based on test results
-- [x] Add fallback models (if Mistral API is down)
-- [x] Implement response caching for common AI queries
-- [x] Document AI prompt versioning strategy
+- [ ] Tune NLP extraction based on test results
+- [ ] Optimize spaCy pipeline for speed (<30s target)
+- [ ] Add comprehensive error handling for malformed CVs
+- [ ] Document taxonomy mapping strategy
 
 ### Athira (Frontend Engineer)
 
-- [x] Responsive design pass (mobile, tablet, desktop)
-- [x] Loading states & skeleton screens
-- [x] Error boundaries & fallback UI
-- [x] Accessibility audit (keyboard nav, aria labels, contrast)
-- [x] Performance audit (bundle size, image optimization, lazy loading)
+- [ ] Responsive design pass (mobile, tablet, desktop)
+- [ ] Loading states & skeleton screens
+- [ ] Error boundaries & fallback UI
+- [ ] Accessibility audit (keyboard nav, aria labels, contrast)
+- [ ] Performance audit (bundle size, lazy loading)
 
 ---
 
 ## Phase 5 — Launch
 
-*Hackathon Demo, Presentation, Public Release*
+*BrewingSec CyberDev Summit 2026 Demo*
 
 ### Shrovan
 
-- [x] Final security review (env vars, API keys, input sanitization)
-- [x] Update LICENSE, SECURITY.md, CONTRIBUTING.md
-- [x] Tag release `v1.0.0`
+- [ ] Final security review (env vars, JWT keys, input sanitization)
+- [ ] Update LICENSE, SECURITY.md, CONTRIBUTING.md
+- [ ] Tag release `v1.0.0`
+- [ ] Prepare docker-compose deployment script
 
 ### Jaishree
 
-- [ ] Verify seed data covers all 6 supported careers
+- [ ] Verify taxonomy.json covers all 6 domains (40+ entries)
 - [ ] Run full test suite & fix any failures
 - [ ] Generate API documentation via FastAPI auto-docs
+- [ ] Prepare sample CVs for demo
 
 ### Darshan
 
-- [x] Demo script for AI mentor flow
-- [x] Prepare explainable AI examples for presentation
-- [x] Final prompt version freeze
+- [ ] Demo script: Upload CV → Extract Skills → Show Mapping
+- [ ] Prepare NLP extraction examples for presentation
+- [ ] Verify <30s processing time target
+- [ ] Final NLP pipeline freeze
 
 ### Athira
 
-- [x] Final UI polish pass
-- [x] Demo walkthrough video / screenshots
-- [x] Deploy frontend to Vercel production
+- [ ] Final UI polish pass
+- [ ] Demo walkthrough video / screenshots
+- [ ] Deploy frontend
+- [ ] Prepare radar chart visualization examples
 
 ---
 
-## Future Versions
+## Judging Criteria Alignment
 
-### V2 — Post-MVP
+| Criteria | Our Approach |
+|----------|-------------|
+| CV Parsing Accuracy | spaCy NER + PyMuPDF/python-docx |
+| Taxonomy Completeness | 40+ entries across 6 domains |
+| Path Personalization | 4-tier model (Skip/Foundation/Primary/Stretch) |
+| Working PoC Demo | End-to-end: Upload → Extract → Radar → Path |
+| Dashboard UX | React + Recharts radar chart |
+| PWNDORA API Fit | REST endpoints for platform consumption |
 
-- [ ] **GitHub Analysis** — connect GitHub, analyze project repos
-- [ ] **Certification Planner** — timeline & cost estimator for certs
-- [ ] **Progress Tracking** — save & resume roadmap progress
+---
 
-### V3 — Advanced
+## Future Versions (Post-Hackathon)
 
-- [ ] **Job Intelligence** — real-time job market skill demand
-- [ ] **Interview Simulator** — AI-powered mock interviews
-- [ ] **Learning Analytics** — study patterns & optimization
+### V2 — Enhanced Intelligence
+
+- [ ] GitHub repository analysis
+- [ ] Certification cost/timeline planner
+- [ ] Progress tracking & roadmap persistence
+
+### V3 — Advanced Analytics
+
+- [ ] Real-time job market skill demand
+- [ ] AI-powered mock interviews
+- [ ] Learning pattern optimization
 
 ### V4 — Enterprise
 
-- [ ] **University Dashboard** — batch student tracking for educators
-- [ ] **Enterprise Portal** — team upskilling management
-- [ ] **Recruiter Dashboard** — candidate skill verification
+- [ ] University batch student tracking
+- [ ] Team upskilling management
+- [ ] Recruiter candidate verification

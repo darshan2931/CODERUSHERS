@@ -11,10 +11,10 @@ Do not open public GitHub issues for security vulnerabilities.
 
 Never commit the following to version control:
 
-- API Keys (MISTRAL_API_KEY, MISTRAL_API_KEYS)
-- Database credentials (DATABASE_URL)
-- Secret keys (SECRET_KEY)
-- JWT tokens
+- JWT_SECRET_KEY
+- DATABASE_URL
+- Any API keys
+- Session tokens
 
 Use environment variables or a secrets manager in production.
 
@@ -23,7 +23,7 @@ Use environment variables or a secrets manager in production.
 ## Input Validation
 
 All user inputs are validated via Pydantic schemas.
-Resume uploads are limited to 5MB and validated by file type.
+CV uploads are limited to 5MB and validated by file type (PDF/DOCX only).
 
 ---
 
@@ -43,13 +43,24 @@ Use only trusted, well-maintained packages.
 
 ## Authentication
 
-JWT-based authentication is reserved for future versions.
-Current MVP relies on rate limiting and input validation.
+JWT-based authentication is implemented on all API endpoints.
+
+* Tokens expire after 60 minutes (configurable)
+* Tokens are validated on every protected request
+* Secret keys are stored in environment variables
 
 ---
 
 ## Data Privacy
 
-- Resume files are processed in memory and deleted immediately after parsing
+- CV files are processed in memory and deleted immediately after parsing
 - No user data is stored without explicit consent
-- AI interactions are not logged with personal data
+- Extracted skills are tied to user profiles only
+
+---
+
+## ML/NLP Security
+
+- spaCy models are loaded from trusted sources
+- No external API calls for skill extraction (local processing only)
+- Taxonomy data is validated on startup

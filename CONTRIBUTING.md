@@ -1,13 +1,13 @@
-# Contributing to CyberPath AI
+# Contributing to PWNDORA Career Mapper
 
 ## Development Setup
 
 1. Clone the repository
 2. Copy `.env.example` to `.env` and fill in your values
-3. Run `make install-backend` and `make install-frontend`
-4. Run `make docker-up` to start PostgreSQL
-5. Run `make migrate` to apply database migrations
-6. Run `make dev-backend` and `make dev-frontend`
+3. Run `docker-compose up --build` for full stack
+4. Or manually:
+   - Backend: `cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload`
+   - Frontend: `cd frontend && npm install && npm run dev`
 
 ## Branch Strategy
 
@@ -55,8 +55,20 @@ Every PR should:
 - Write component tests with Vitest
 - Keep components reusable and stateless
 
-## Knowledge Base
+## Taxonomy
 
-- Edit JSON files in `knowledge/versions/v1/current/`
-- Run `python scripts/validate_knowledge.py` after changes
-- Follow schemas in `knowledge/schemas/`
+- Edit `taxonomy.json` at repository root
+- Ensure minimum 40 entries across 6 domains:
+  - Web Security
+  - Network Security
+  - DFIR
+  - SOC/SIEM
+  - Threat Hunting
+  - Malware/Reverse Engineering
+- Run validation script after changes
+
+## NLP Pipeline
+
+- Test spaCy extraction with sample CVs
+- Verify skill confidence scores
+- Handle edge cases (missing data, ambiguous skills)

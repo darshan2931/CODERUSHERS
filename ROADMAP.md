@@ -1,43 +1,38 @@
 # Product Roadmap
 
-## MVP
+## v1.0 — Hackathon MVP (Current)
 
-Resume Analysis
-
-Career Intelligence
-
-Roadmap
-
-Projects
-
-AI Mentor
+* CV Parsing (PDF/DOCX)
+* NLP Skill Extraction (spaCy)
+* Taxonomy-based Skill Mapping
+* 4-Tier Learning Path
+* Radar Chart Visualization
+* JWT Authentication
+* Docker Compose Deployment
 
 ---
 
-## Version 2
+## v2.0 — Post-Hackathon
 
-GitHub Analysis
-
-Certification Planner
-
-Progress Tracking
-
----
-
-## Version 3
-
-Job Intelligence
-
-Interview Simulator
-
-Learning Analytics
+* GitHub Repository Analysis
+* Certification Cost/Timeline Planner
+* Progress Tracking & Roadmap Persistence
+* Enhanced Taxonomy (100+ entries)
 
 ---
 
-## Version 4
+## v3.0 — Advanced
 
-University Dashboard
+* Real-time Job Market Skill Demand
+* AI-Powered Mock Interviews
+* Learning Pattern Optimization
+* Multi-language CV Support
 
-Enterprise Portal
+---
 
-Recruiter Dashboard
+## v4.0 — Enterprise
+
+* University Batch Student Tracking
+* Team Upskilling Management
+* Recruiter Candidate Verification
+* Custom Taxonomy Builder

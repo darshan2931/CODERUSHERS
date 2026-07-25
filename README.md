@@ -1,13 +1,14 @@
-# CyberPath AI
+# PWNDORA Career Mapper
 
-> **AI-Powered Career Intelligence & Personalized Learning Platform for Cybersecurity**
+> **Track T-01 CIPL — Career Intelligence & Personalized Learning | BrewingSec CyberDev Summit 2026**
 
-**✨ Status: MVP Complete ✨**
-The application is now fully integrated end-to-end. Static mock data has been purged, and the frontend is wired completely to a live FastAPI + PostgreSQL backend. The interactive Roadmap, Resume Analyzer, and AI Mentor operate on real user data and generative AI contexts.
+**Status: Hackathon Submission**
+
+A CV-powered learning path engine that parses resumes using NLP, extracts cybersecurity skills, and generates personalized PWNDORA lab sequences in under 30 seconds.
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)]()
 [![FastAPI](https://img.shields.io/badge/FastAPI-Latest-green.svg)]()
-[![Next.js](https://img.shields.io/badge/Next.js-15-black.svg)]()
+[![React](https://img.shields.io/badge/React-18-61DAFB.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)]()
 
 ---
@@ -24,109 +25,92 @@ The application is now fully integrated end-to-end. Static mock data has been pu
 8. Repository Structure
 9. Team & Responsibilities
 10. Project Modules
-11. Knowledge Base
-12. Development Workflow
+11. Skill Taxonomy
+12. API Endpoints
 13. Installation
 14. Configuration
 15. Running the Project
-16. API Overview
-17. Database Design
-18. AI Pipeline
-19. Career Intelligence Engine
-20. Development Roadmap
-21. Coding Standards
-22. Testing Strategy
-23. Deployment
-24. Security
-25. Contributing
-26. Documentation
-27. License
+16. Testing
+17. Deployment
+18. Security
+19. Contributing
+20. License
 
 ---
 
 # Project Overview
 
-CyberPath AI is an intelligent career guidance platform designed specifically for cybersecurity learners.
+PWNDORA Career Mapper is an intelligent career guidance feature designed for the PWNDORA cybersecurity learning platform.
 
-Instead of providing generic roadmaps, the platform analyzes an individual's current knowledge, projects, certifications, and career goals to generate personalized learning paths, identify missing skills, recommend portfolio projects, and provide explainable AI guidance.
+Instead of starting every learner at the same default point, this system analyzes a learner's CV/Resume, extracts cybersecurity-relevant skills using NLP, and maps them against a structured PWNDORA Skill Taxonomy to generate a prioritized, personalized learning path.
 
-The system combines a structured cybersecurity knowledge base with an AI assistant powered by the Mistral API to deliver practical and personalized career recommendations.
+The system ensures experienced SOC analysts skip beginner labs while freshers receive structured foundation content — reducing drop-off and increasing engagement.
 
 ---
 
 # Problem Statement
 
-Cybersecurity education is fragmented.
+Every learner who creates a PWNDORA account begins at the same default onboarding point. An experienced SOC analyst wastes time on beginner labs, while a fresher is overwhelmed by advanced content — resulting in poor engagement, high drop-off, and low retention.
 
-Learners often struggle to answer questions such as:
+**Key challenges:**
 
-* Which cybersecurity role is right for me?
-* Which skills do I already possess?
-* What skills are missing?
-* Which certifications are worth pursuing?
-* Which projects should I build?
-* How long will my learning journey take?
-
-Most platforms provide static roadmaps that ignore an individual's existing knowledge and career aspirations.
+* Which cybersecurity skills does the learner already possess?
+* What skill gaps exist for their target role?
+* Which labs should they skip vs. complete?
+* What is their personalized learning path?
+* How can we visualize their proficiency across domains?
 
 ---
 
 # Solution
 
-CyberPath AI provides:
+PWNDORA Career Mapper provides:
 
-* Resume Intelligence
-* Career Readiness Assessment
-* Skill Gap Analysis
-* Personalized Learning Roadmaps
-* AI Career Mentor
-* Project Recommendations
-* Certification Guidance
-* Explainable AI Recommendations
+* **CV Parsing** — Extract skills, certifications, job titles, and experience from PDF/DOCX
+* **ML Skill Mapping** — Map extracted skills against 40+ taxonomy entries across 6 domains
+* **4-Tier Learning Path** — Skip, Foundation, Primary Path, Stretch
+* **Radar Chart Visualization** — 6-domain proficiency spider chart
+* **Learner Profile Dashboard** — Target role, estimated hours, lab sequence
+* **PWNDORA Integration** — REST API for platform consumption
 
 ---
 
 # Key Features
 
-## Resume Analysis
+## CV Parsing
 
-* PDF & DOCX Parsing
-* Skill Extraction
-* Project Detection
-* Certification Recognition
-* Experience Identification
+* PDF parsing with PyMuPDF
+* DOCX parsing with python-docx
+* NLP-powered skill extraction using spaCy
+* Certification recognition (CEH, OSCP, GCFA, Splunk, etc.)
+* Job title and experience extraction
 
-## Career Intelligence
+## ML Skill Mapping
 
-* Career Readiness Score
-* Skill Matching
-* Missing Skill Detection
-* Learning Priority Ranking
+* Taxonomy-based skill matching
+* 6-domain coverage: Web Security, Network Security, DFIR, SOC/SIEM, Threat Hunting, Malware/Reverse Engineering
+* 40+ skill-to-lab-category mappings
+* Deterministic output — same CV always produces same path
 
-## Personalized Roadmap
+## 4-Tier Learning Path
 
-* Skill Dependency Resolution
-* Weekly Study Planning
-* Estimated Completion Timeline
-* Practical Project Mapping
+* **Skip** — Skills already mastered
+* **Foundation** — Basic skills to reinforce
+* **Primary Path** — Core learning objectives
+* **Stretch** — Advanced skills to aspire to
 
-## AI Mentor
+## Radar Chart Visualization
 
-* Career Guidance
-* Learning Explanations
-* Resume Feedback
-* Technology Recommendations
+* 6-domain spider chart using Recharts
+* Real-time proficiency visualization
+* Interactive skill breakdown
 
-## Knowledge Base
+## Learner Profile Dashboard
 
-* Cybersecurity Roles
-* Skills
-* Projects
-* Certifications
-* Learning Paths
-* Tools
-* Vendors
-* Learning Resources
+* Target role identification
+* Estimated completion hours
+* Prioritized lab sequence
+* Skill gap analysis
 
 ---
 
@@ -134,12 +118,14 @@ CyberPath AI provides:
 
 ```mermaid
 flowchart TD
-    A[Resume Upload] --> B[Skill Extraction]
-    B --> C[Career Analysis]
-    C --> D[Skill Gap Detection]
-    D --> E[Roadmap Generation]
-    E --> F[AI Explanation]
-    F --> G[Career Dashboard]
+    A[CV Upload] --> B[PDF/DOCX Parsing]
+    B --> C[NLP Skill Extraction]
+    C --> D[Taxonomy Mapping]
+    D --> E[4-Tier Path Generation]
+    E --> F[Radar Chart]
+    E --> G[Lab Sequence]
+    F --> H[Dashboard]
+    G --> H
 ```
 
 ---
@@ -149,36 +135,27 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph Frontend
-        FE[Next.js]
+        FE[React + Vite]
+        RC[Radar Chart - Recharts]
     end
     subgraph Backend
-        API[FastAPI Backend]
-        ORCH[Career Orchestrator]
-        RS[Resume Service]
-        CS[Career Service]
-        RDS[Roadmap Service]
-        AIS[AI Service]
+        API[FastAPI + JWT Auth]
+        CP[CV Parser - spaCy/PyMuPDF/python-docx]
+        SM[ML Skill Mapper]
+        PG[Path Generator - 4-Tier]
     end
     subgraph Data
-        KB[Knowledge Base]
-        DB[(PostgreSQL)]
-    end
-    subgraph External
-        MISTRAL[Mistral API]
+        TX[taxonomy.json - 40+ Entries]
+        UP[(User Profiles)]
     end
 
     FE --> API
-    API --> ORCH
-    ORCH --> RS
-    ORCH --> CS
-    ORCH --> RDS
-    ORCH --> AIS
-    RS --> KB
-    CS --> KB
-    RDS --> KB
-    AIS --> KB
-    KB --> DB
-    AIS --> MISTRAL
+    API --> CP
+    CP --> SM
+    SM --> PG
+    PG --> TX
+    PG --> UP
+    FE --> RC
 ```
 
 ---
@@ -187,46 +164,73 @@ flowchart TD
 
 ## Frontend
 
-* Next.js
-* React
-* TypeScript
+* React 18
+* Vite
+* Recharts (Radar/Spider Chart)
 * Tailwind CSS
 
 ## Backend
 
 * FastAPI
-* SQLAlchemy
-* Pydantic
 * Python 3.12
+* spaCy (NLP/NER)
+* PyMuPDF (PDF parsing)
+* python-docx (DOCX parsing)
+* Pydantic (validation)
 
-## Database
+## Authentication
 
-* PostgreSQL
-
-## Artificial Intelligence
-
-* Mistral API
+* JWT (JSON Web Tokens)
+* python-jose
+* passlib + bcrypt
 
 ## Infrastructure
 
 * Docker
+* docker-compose
 * GitHub
-* GitHub Actions
 
 ---
 
 # Repository Structure
 
 ```text
-assets/
 backend/
-frontend/
-knowledge/
-docs/
-scripts/
-```
+├── app/
+│   ├── main.py              # FastAPI app entry
+│   ├── api/
+│   │   ├── parse_cv.py      # POST /api/parse-cv
+│   │   └── learner_path.py  # GET /api/learner-path/{user_id}
+│   ├── services/
+│   │   ├── cv_parser.py     # PDF/DOCX parsing
+│   │   ├── skill_mapper.py  # ML skill mapping
+│   │   └── path_generator.py # 4-tier path engine
+│   ├── models/
+│   │   └── learner.py       # Data models
+│   └── auth/
+│       └── jwt_handler.py   # JWT authentication
+├── tests/
+├── requirements.txt
+└── Dockerfile
 
-Each major directory contains its own README explaining its purpose and internal structure.
+frontend/
+├── src/
+│   ├── components/
+│   │   ├── RadarChart.tsx
+│   │   ├── CVUpload.tsx
+│   │   └── PathDisplay.tsx
+│   ├── pages/
+│   │   ├── Dashboard.tsx
+│   │   └── Upload.tsx
+│   └── services/
+│       └── api.ts
+├── package.json
+└── Dockerfile
+
+taxonomy.json                 # 40+ skill entries, 6 domains
+docker-compose.yml
+.env.example
+```
 
 ---
 
@@ -234,181 +238,194 @@ Each major directory contains its own README explaining its purpose and internal
 
 ## Shrovan
 
-Role
+**Role:** Backend Architect
 
-Backend Architect
-
-Responsibilities
+**Responsibilities:**
 
 * Backend Architecture
 * API Design
-* Database Design
-* Repository Management
+* JWT Authentication
+* Docker Configuration
 * System Integration
 
 ---
 
 ## Jaishree
 
-Role
+**Role:** Backend Developer
 
-Backend Developer
+**Responsibilities:**
 
-Responsibilities
-
-* Career Intelligence Engine
-* Skill Matching
-* Roadmap Generator
-* Knowledge Loader
+* CV Parser Implementation
+* Taxonomy Loader
+* Path Generator Engine
+* Database Models
 
 ---
 
 ## Darshan
 
-Role
+**Role:** NLP/ML Engineer
 
-AI Engineer
+**Responsibilities:**
 
-Responsibilities
-
-* Mistral Integration
-* Prompt Engineering
-* Resume Intelligence
-* AI Mentor
-* Explainable AI
+* spaCy NER Pipeline
+* Skill Mapping Algorithm
+* Taxonomy Design
+* ML Testing
 
 ---
 
 ## Athira
 
-Role
+**Role:** Frontend Engineer
 
-Frontend Engineer
+**Responsibilities:**
 
-Responsibilities
-
-* Dashboard
-* Landing Page
-* Resume Upload
-* Roadmap UI
-* Career Visualization
+* React Dashboard
+* CV Upload Interface
+* Radar Chart (Recharts)
 * API Integration
 
 ---
 
 # Project Modules
 
-Backend
+## Backend
 
-* Authentication (Future)
-* Resume Parser
-* Career Engine
-* Roadmap Engine
-* AI Engine
-* Knowledge Loader
+* **CV Parser** — PDF/DOCX text extraction + NLP entity recognition
+* **Skill Mapper** — Taxonomy-based skill matching
+* **Path Generator** — 4-tier learning path creation
+* **JWT Auth** — Token-based authentication
 
-Frontend
+## Frontend
 
-* Landing Page
-* Dashboard
-* Resume Upload
-* Mentor Chat
-* Roadmap
-* Career Explorer
+* **CV Upload** — Drag-and-drop file upload
+* **Dashboard** — Radar chart + learner profile
+* **Path Display** — 4-tier lab sequence view
 
-Knowledge
+## Data
 
-* Roles
-* Skills
-* Projects
-* Certifications
-* Learning Paths
-* Vendors
-* Toolkits
-* Resources
+* **taxonomy.json** — 40+ skill entries across 6 domains
 
 ---
 
-# Knowledge Base Architecture
+# Skill Taxonomy
 
-roles/
+The `taxonomy.json` file contains 40+ skill-to-lab-category mappings across 6 cybersecurity domains:
 
-skills/
+| Domain | Example Skills |
+|--------|---------------|
+| Web Security | XSS, SQLi, CSRF, SSRF, Authentication Bypass |
+| Network Security | Packet Analysis, Firewall Config, IDS/IPS, VPN |
+| DFIR | Disk Forensics, Memory Analysis, Log Analysis, Incident Response |
+| SOC/SIEM | Log Correlation, Alert Triage, Splunk, ELK Stack |
+| Threat Hunting | IOC Analysis, MITRE ATT&CK, Behavioral Analysis |
+| Malware/Reverse Engineering | Static Analysis, Dynamic Analysis, Assembly, YARA |
 
-projects/
+Each entry includes:
 
-certifications/
-
-learning_paths/
-
-toolkits/
-
-vendors/
-
-resources/
-
-schemas/
-
-versions/
+* Skill name and description
+* Domain classification
+* Difficulty tier
+* Prerequisites
+* Associated PWNDORA labs
+* Estimated completion hours
 
 ---
 
-# Backend Architecture
+# API Endpoints
 
-```mermaid
-flowchart TD
-    API[API Layer] --> ORCH[Orchestrator Layer]
-    ORCH --> SVCS[Business Services]
-    SVCS --> REPOS[Repositories]
-    REPOS --> DB[Database]
-    DB --> KNOW[Knowledge Layer]
-    KNOW --> AI[AI Layer]
+## POST /api/parse-cv
+
+Upload a CV/Resume and extract skills.
+
+**Request:**
+
+```http
+POST /api/parse-cv
+Content-Type: multipart/form-data
+Authorization: Bearer <jwt_token>
+
+file: resume.pdf
 ```
 
----
+**Response:**
 
-# Frontend Architecture
-
-```mermaid
-flowchart TD
-    ROUTER[App Router] --> FEATURES[Features]
-    FEATURES --> COMPONENTS[Components]
-    COMPONENTS --> SERVICES[Services]
-    SERVICES --> API[API]
+```json
+{
+  "user_id": "uuid",
+  "skills": ["Splunk", "SIEM", "Log Analysis", "Incident Response"],
+  "certifications": ["CEH", "Splunk Core Certified User"],
+  "job_titles": ["SOC Analyst", "Security Analyst"],
+  "experience_years": 3,
+  "domains": {
+    "Web Security": 0.6,
+    "Network Security": 0.7,
+    "DFIR": 0.8,
+    "SOC/SIEM": 0.9,
+    "Threat Hunting": 0.5,
+    "Malware/Reverse Engineering": 0.3
+  }
+}
 ```
 
----
+## GET /api/learner-path/{user_id}
 
-# Development Workflow
+Retrieve the personalized learning path for a user.
 
-```mermaid
-gitGraph
-    commit
-    branch develop
-    checkout develop
-    branch feature/*
-    commit
-    commit
-    checkout develop
-    merge feature/*
-    commit
-    checkout main
-    merge develop
-    commit
+**Request:**
+
+```http
+GET /api/learner-path/{user_id}
+Authorization: Bearer <jwt_token>
+```
+
+**Response:**
+
+```json
+{
+  "user_id": "uuid",
+  "target_role": "SOC Analyst",
+  "total_hours": 120,
+  "path": {
+    "skip": ["Log Analysis Basics", "SIEM Introduction"],
+    "foundation": ["Advanced Log Correlation", "Alert Triage Workflows"],
+    "primary_path": ["Threat Hunting with MITRE ATT&CK", "Incident Response Playbooks"],
+    "stretch": ["Advanced Malware Analysis", "Custom Detection Rules"]
+  },
+  "radar_chart": {
+    "Web Security": 0.6,
+    "Network Security": 0.7,
+    "DFIR": 0.8,
+    "SOC/SIEM": 0.9,
+    "Threat Hunting": 0.5,
+    "Malware/Reverse Engineering": 0.3
+  }
+}
 ```
 
 ---
 
 # Installation
 
-Backend
+## Prerequisites
+
+* Python 3.12
+* Node.js 18+
+* Docker & docker-compose
+
+## Backend
 
 ```bash
 cd backend
+python -m venv venv
+source venv/bin/activate  # or venv\Scripts\activate on Windows
 pip install -r requirements.txt
+python -m spacy download en_core_web_sm
 ```
 
-Frontend
+## Frontend
 
 ```bash
 cd frontend
@@ -419,187 +436,97 @@ npm install
 
 # Environment Variables
 
-DATABASE_URL=
+Copy `.env.example` to `.env` and configure:
 
-MISTRAL_API_KEY=
+```env
+# JWT Configuration
+JWT_SECRET=your-secret-key
+JWT_ALGORITHM=HS256
+JWT_EXPIRY_MINUTES=60
 
-SECRET_KEY=
+# Database (if using)
+DATABASE_URL=sqlite:///./career_mapper.db
+
+# Taxonomy
+TAXONOMY_PATH=../taxonomy.json
+```
 
 ---
 
-# Running
+# Running the Project
 
-Backend
+## Docker (Recommended)
 
 ```bash
-uvicorn app.main:app --reload
+docker-compose up --build
 ```
 
-Frontend
+## Manual
+
+**Backend:**
 
 ```bash
+cd backend
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+**Frontend:**
+
+```bash
+cd frontend
 npm run dev
 ```
 
 ---
 
-# API Overview
+# Testing
 
-Career API
+## Backend Tests
 
-Resume API
-
-Roadmap API
-
-Mentor API
-
-Knowledge API
-
-Health API
-
----
-
-# Database
-
-Users
-
-Assessments
-
-Roadmaps
-
-Chat History
-
-Knowledge Cache
-
----
-
-# AI Pipeline
-
-```mermaid
-flowchart LR
-    REQ[User Request] --> PB[Prompt Builder]
-    PB --> MISTRAL[Mistral API]
-    MISTRAL --> VAL[Response Validation]
-    VAL --> FE[Frontend]
+```bash
+cd backend
+pytest tests/ -v
 ```
 
----
+## Frontend Tests
 
-# Career Intelligence Pipeline
-
-```mermaid
-flowchart TD
-    RES[Resume] --> SE[Skill Extraction]
-    SE --> SM[Skill Matching]
-    SM --> GA[Gap Analysis]
-    GA --> RG[Roadmap Generation]
-    RG --> AI_EX[AI Explanation]
-    AI_EX --> DASH[Dashboard]
+```bash
+cd frontend
+npm test
 ```
 
----
+## Test Coverage
 
-# Development Roadmap
-
-## Phase 1
-
-Repository
-
-Documentation
-
-Knowledge Base
-
-## Phase 2
-
-Backend
-
-Career Engine
-
-Resume Parser
-
-## Phase 3
-
-AI Integration
-
-Frontend
-
-Roadmap
-
-## Phase 4
-
-Testing
-
-Optimization
-
-Deployment
-
-## Phase 5
-
-Hackathon Demo
-
-Presentation
-
-Public Release
-
----
-
-# Coding Standards
-
-* Clean Architecture
-* Feature Branch Workflow
-* Type Safety
-* Comprehensive Documentation
-* Unit Testing
-* Modular Design
-
----
-
-# Testing Strategy
-
-* Unit Tests
-* Integration Tests
-* API Tests
-* Knowledge Validation
-* Frontend Component Tests
+* CV Parser — PDF and DOCX parsing accuracy
+* Skill Mapper — Taxonomy matching correctness
+* Path Generator — 4-tier path determinism
+* API Endpoints — Request/response validation
+* JWT Auth — Token creation and validation
 
 ---
 
 # Deployment
 
-Frontend
+## Full Stack (Docker)
 
-Vercel
+```bash
+docker-compose -f docker-compose.yml up -d
+```
 
-Backend
+## Services
 
-Docker + FastAPI
-
-Database
-
-PostgreSQL
-
----
-
-# Documentation
-
-The `/docs` directory contains complete project documentation, including:
-
-* Product Documentation
-* System Architecture
-* API Contracts
-* Engineering Standards
-* Research
-* Technical Specifications
-* Deployment Guides
+* **Backend** — FastAPI on port 8000
+* **Frontend** — React on port 3000
 
 ---
 
 # Security
 
-* Environment Variables
-* API Key Protection
-* Input Validation
-* Secure Dependency Management
+* JWT authentication on all endpoints
+* Environment variables for secrets
+* Input validation via Pydantic
+* File size limits on CV uploads
+* No external API dependencies (local ML only)
 
 Refer to `SECURITY.md` for additional details.
 
@@ -621,4 +548,4 @@ See `LICENSE` for details.
 
 # Acknowledgements
 
-CyberPath AI is built to make cybersecurity education more structured, transparent, and personalized through the combination of domain knowledge, modern software engineering, and explainable artificial intelligence.
+Built for the BrewingSec CyberDev Summit 2026 — Track T-01 CIPL. PWNDORA Career Mapper addresses the platform's largest personalization gap, reducing learner drop-off and increasing engagement through intelligent, CV-driven learning path generation.
