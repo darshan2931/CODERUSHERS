@@ -106,6 +106,27 @@ export async function getLearnerPath(): Promise<LearningPathResponse> {
   return apiFetch('/api/learner-path');
 }
 
+export interface AIMentorAdvice {
+  advice: string;
+  next_steps: string[];
+  resources: {
+    title: string;
+    url: string;
+    type?: string;
+    estimated_time_hours?: number;
+  }[];
+  project_ideas: string[];
+  certifications: string[];
+}
+
+export async function getAIMentorAdvice(question: string): Promise<AIMentorAdvice> {
+  return apiFetch('/api/ai-mentor/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question }),
+  });
+}
+
 export function logout() {
   localStorage.removeItem('pwndora_token');
 }

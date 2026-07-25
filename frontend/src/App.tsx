@@ -1,9 +1,4 @@
-import { BrowserRouter, Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import Upload from './pages/Upload';
+import AIMentorPage from './pages/AIMentorPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -36,10 +31,11 @@ function Navbar() {
 
   if (!user) return null;
 
-  const links = [
-    { to: '/', label: 'Dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
-    { to: '/upload', label: 'Upload CV', icon: 'M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12' },
-  ];
+    const links = [
+      { to: '/', label: 'Dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+      { to: '/upload', label: 'Upload CV', icon: 'M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12' },
+      { to: '/mentor', label: 'AI Mentor', icon: 'M9.75 3a2.25 2.25 0 0 0-2.5 2.236A2.25 2.25 0 0 1 2 4.5h1.25a2.25 2.25 0 0 1 2.25 2.25v.75M9.75 3a2.25 2.25 0 0 1-2.5 2.236A2.25 2.25 0 0 1 2 4.5h1.25a2.25 2.25 0 0 1 2.25 2.25v.75M9.75 3a2.25 2.25 0 0 1-2.5 2.236A2.25 2.25 0 0 1 2 4.5h1.25a2.25 2.25 0 0 1 2.25 2.25v.75M9.75 18a2.25 2.25 0 0 1 2.5-2.236A2.25 2.25 0 0 1-2 4.5h-1.25A2.25 2.25 0 0 1 6 15.75v-.75a2.25 2.25 0 0 1 2.25-2.25h1.25a2.25 2.25 0 0 1 2.25 2.25v.75a2.25 2.25 0 0 1-2.5 2.236A2.25 2.25 0 0 1-4.5 0 0 2.25-2.25h-1.25a2.25 2.25 0 0 1-2.25-2.25v-.75a2.25 2.25 0 0 1 2.25-2.25h1.25a2.25 2.25 0 0 1 2.25 2.25v.75a2.25 2.25 0 0 1 2.5 2.236z' },
+    ];
 
   return (
     <nav className="sticky top-0 z-50 bg-surface-1/80 backdrop-blur-xl border-b border-white/5">
@@ -120,6 +116,7 @@ export default function App() {
               <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
               <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/upload" element={<ProtectedRoute><Upload /></ProtectedRoute>} />
+              <Route path="/mentor" element={<ProtectedRoute><AIMentorPage /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
