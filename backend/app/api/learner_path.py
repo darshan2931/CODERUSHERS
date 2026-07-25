@@ -1,59 +1,52 @@
-"""API endpoint for retrieving learner paths."""
+"""API endpoint for learner path generation."""
 import json
-from pathlib import Path
 from fastapi import APIRouter, HTTPException, Depends
+from sqlalchemy.orm import Session
+
 from ..services.skill_mapper import SkillMapper
 from ..services.path_generator import PathGenerator
 from ..models.schemas import LearningPathResponse, JobTitleResponse
+from ..models.database import get_db
+from ..models.user import User
+from ..models.learner import LearnerProfile
 from ..auth.jwt_handler import get_current_user
 
 router = APIRouter()
-
-learner_profiles = {}
-
-
-def load_taxonomy() -> dict:
-    """Load taxonomy from JSON file."""
-    taxonomy_path = Path("taxonomy.json")
-    if not taxonomy_path.exists():
-        raise HTTPException(status_code=500, detail="Taxonomy file not found")
-    with open(taxonomy_path, "r") as f:
-        return json.load(f)
+skill_mapper = SkillMapper()
 
 
-@router.get("/learner-path/{user_id}", response_model=LearningPathResponse)
+@router.get("/learner-path", response_model=LearningPathResponse)
 async def get_learner_path(
-    user_id: str,
-    current_user: str = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
-    """Get the personalized learning path for a user."""
-    if user_id not in learner_profiles:
-        raise HTTPException(status_code=404, detail="Learner profile not found. Upload a CV first.")
+    profile = db.query(LearnerProfile).filter(LearnerProfile.user_id == current_user.id).first()
+    if not profile:
+        raise HTTPException(status_code=404, detail="No learner profile found. Upload a CV first.")
 
-    profile = learner_profiles[user_id]
-    taxonomy = load_taxonomy()
-    path_generator = PathGenerator(taxonomy)
+    skills = json.loads(profile.skills_json)
+    certifications = json.loads(profile.certifications_json)
+    job_titles = json.loads(profile.job_titles_json)
+    domain_scores = json.loads(profile.domain_scores_json)
 
-    path_data = path_generator.generate_path(
-        skills=profile.get("skills", []),
-        domain_scores=profile.get("domain_scores", {}),
-        job_titles=profile.get("job_titles", []),
-    )
+    generator = PathGenerator()
+    path_data = generator.generate_path(skills, certifications, job_titles, domain_scores)
 
-    target_role = path_data.get("target_role")
-    if target_role:
-        target_role = JobTitleResponse(**target_role)
+    profile.experience_level = path_data["experience_level"]
+    profile.target_role_id = path_data["target_role"]["id"] if path_data["target_role"] else None
+    profile.path_json = json.dumps(path_data["path"])
+    profile.total_hours = path_data["total_hours"]
+    db.commit()
+
+    target_role = None
+    if path_data["target_role"]:
+        target_role = JobTitleResponse(**path_data["target_role"])
 
     return LearningPathResponse(
-        user_id=user_id,
+        user_id=current_user.id,
         experience_level=path_data["experience_level"],
         target_role=target_role,
         total_hours=path_data["total_hours"],
         path=path_data["path"],
-        domain_scores=path_data["domain_scores"],
+        domain_scores=domain_scores,
     )
-
-
-def store_learner_profile(user_id: str, profile: dict):
-    """Store learner profile for path generation."""
-    learner_profiles[user_id] = profile

@@ -1,72 +1,91 @@
-interface PathDisplayProps {
+interface Props {
   path: {
-    skip: string[]
-    foundation: string[]
-    primary_path: string[]
-    stretch: string[]
-  }
-  totalHours: number
+    skip: string[];
+    foundation: string[];
+    primary_path: string[];
+    stretch: string[];
+  };
+  totalHours: number;
 }
 
-const tierConfig = {
-  skip: {
+const TIERS = [
+  {
+    key: 'skip' as const,
     label: 'Skip',
     description: 'Skills you already have',
-    color: 'bg-green-900/50 border-green-700 text-green-200',
-    badge: 'bg-green-700',
+    icon: 'M5 13l4 4L19 7',
+    containerClass: 'bg-neon-green/10',
+    iconClass: 'text-neon-green',
+    badgeClass: 'bg-neon-green/10 text-neon-green border-neon-green/20',
   },
-  foundation: {
+  {
+    key: 'foundation' as const,
     label: 'Foundation',
-    description: 'Basic skills to reinforce',
-    color: 'bg-blue-900/50 border-blue-700 text-blue-200',
-    badge: 'bg-blue-700',
+    description: 'Build strong fundamentals',
+    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+    containerClass: 'bg-cyber-400/10',
+    iconClass: 'text-cyber-400',
+    badgeClass: 'bg-cyber-400/10 text-cyber-400 border-cyber-400/20',
   },
-  primary_path: {
+  {
+    key: 'primary_path' as const,
     label: 'Primary Path',
     description: 'Core learning objectives',
-    color: 'bg-yellow-900/50 border-yellow-700 text-yellow-200',
-    badge: 'bg-yellow-700',
+    icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+    containerClass: 'bg-neon-orange/10',
+    iconClass: 'text-neon-orange',
+    badgeClass: 'bg-neon-orange/10 text-neon-orange border-neon-orange/20',
   },
-  stretch: {
-    label: 'Stretch',
-    description: 'Advanced skills to aspire to',
-    color: 'bg-purple-900/50 border-purple-700 text-purple-200',
-    badge: 'bg-purple-700',
+  {
+    key: 'stretch' as const,
+    label: 'Stretch Goals',
+    description: 'Advanced challenges',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    containerClass: 'bg-neon-purple/10',
+    iconClass: 'text-neon-purple',
+    badgeClass: 'bg-neon-purple/10 text-neon-purple border-neon-purple/20',
   },
-}
+];
 
-export default function PathDisplay({ path, totalHours }: PathDisplayProps) {
+export default function PathDisplay({ path }: Props) {
   return (
-    <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-      <h2 className="text-xl font-semibold mb-2 text-pwndora-400">Your Learning Path</h2>
-      <p className="text-gray-400 mb-6">Estimated completion: {totalHours} hours</p>
-
-      <div className="space-y-4">
-        {(Object.entries(tierConfig) as [keyof typeof tierConfig, typeof tierConfig[keyof typeof tierConfig]][]).map(
-          ([tier, config]) => (
-            <div key={tier} className={`rounded-lg border p-4 ${config.color}`}>
-              <div className="flex items-center gap-2 mb-2">
-                <span className={`px-2 py-1 rounded text-xs font-semibold ${config.badge}`}>
-                  {config.label}
-                </span>
-                <span className="text-sm opacity-75">{config.description}</span>
+    <div className="space-y-6">
+      {TIERS.map((tier) => {
+        const skills = path[tier.key] || [];
+        return (
+          <div key={tier.key} className="group">
+            <div className="flex items-center gap-3 mb-3">
+              <div className={`w-8 h-8 rounded-lg ${tier.containerClass} flex items-center justify-center`}>
+                <svg className={`w-4 h-4 ${tier.iconClass}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={tier.icon} />
+                </svg>
               </div>
-              {path[tier].length > 0 ? (
-                <ul className="space-y-1">
-                  {path[tier].map((skill, idx) => (
-                    <li key={idx} className="text-sm flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-current opacity-50" />
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm opacity-50 italic">No skills in this tier</p>
-              )}
+              <div>
+                <h3 className="text-sm font-semibold text-white">{tier.label}</h3>
+                <p className="text-xs text-gray-500">{tier.description}</p>
+              </div>
+              <span className={`ml-auto badge ${tier.badgeClass}`}>
+                {skills.length} {skills.length === 1 ? 'skill' : 'skills'}
+              </span>
             </div>
-          )
-        )}
-      </div>
+
+            {skills.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 ml-11">
+                {skills.map((skill) => (
+                  <div
+                    key={skill}
+                    className="px-4 py-2.5 rounded-xl bg-surface-3/50 border border-white/5 text-sm text-gray-300 hover:bg-surface-3 hover:border-white/10 transition-all duration-200 truncate"
+                  >
+                    {skill}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="ml-11 text-sm text-gray-600 italic">No skills in this tier</p>
+            )}
+          </div>
+        );
+      })}
     </div>
-  )
+  );
 }

@@ -1,12 +1,16 @@
-"""JWT Authentication module."""
+"""JWT Authentication module with user registration and login."""
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from fastapi import HTTPException, status, Request
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi import HTTPException, status, Request, Depends
+from fastapi.security import HTTPBearer
+from sqlalchemy.orm import Session
+
+from ..models.database import get_db
+from ..models.user import User
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer(auto_error=False)
@@ -16,19 +20,23 @@ JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_EXPIRY_MINUTES = int(os.getenv("JWT_EXPIRY_MINUTES", "60"))
 
 
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
+
+
 def create_token(user_id: str, data: dict = None) -> str:
-    """Create a JWT token."""
     if data is None:
         data = {}
-
-    expire = datetime.utcnow() + timedelta(minutes=JWT_EXPIRY_MINUTES)
+    expire = datetime.now(timezone.utc) + timedelta(minutes=JWT_EXPIRY_MINUTES)
     to_encode = {"sub": user_id, "exp": expire, **data}
-
     return jwt.encode(to_encode, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
 
 def verify_token(token: str) -> dict:
-    """Verify and decode a JWT token."""
     try:
         payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
         return payload
@@ -40,8 +48,7 @@ def verify_token(token: str) -> dict:
         )
 
 
-def get_current_user(request: Request) -> str:
-    """Get current user from JWT token extracted from the Authorization header."""
+def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
     auth_header = request.headers.get("Authorization")
     if not auth_header or not auth_header.startswith("Bearer "):
         raise HTTPException(
@@ -57,9 +64,17 @@ def get_current_user(request: Request) -> str:
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token payload",
         )
-    return user_id
+    user = db.query(User).filter(User.id == user_id).first()
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found",
+        )
+    return user
 
 
-def create_demo_token() -> str:
-    """Create a demo token for testing."""
-    return create_token("demo-user-001")
+def get_optional_user(request: Request, db: Session = Depends(get_db)) -> Optional[User]:
+    try:
+        return get_current_user(request, db)
+    except HTTPException:
+        return None

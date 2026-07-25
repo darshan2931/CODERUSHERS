@@ -1,99 +1,111 @@
-const API_BASE = ''
+const API_BASE = '';
+
+async function apiFetch(path: string, options: RequestInit = {}) {
+  const token = localStorage.getItem('pwndora_token');
+  const headers: Record<string, string> = { ...(options.headers as Record<string, string> || {}) };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Request failed' }));
+    throw new Error(error.detail || 'Request failed');
+  }
+  return response.json();
+}
 
 export interface Skill {
-  skill_id: string
-  name: string
-  domain: string
-  difficulty: string
-  confidence: number
-  matched_keywords: string[]
+  skill_id: string;
+  name: string;
+  domain: string;
+  difficulty: string;
+  confidence: number;
+  matched_keywords: string[];
 }
 
 export interface Certification {
-  id: string
-  name: string
-  full_name: string
-  domains: string[]
-  difficulty: string
+  id: string;
+  name: string;
+  full_name: string;
+  domains: string[];
+  difficulty: string;
 }
 
 export interface JobTitle {
-  id: string
-  title: string
-  primary_domain: string
-  secondary_domains: string[]
-  experience_level: string
+  id: string;
+  title: string;
+  primary_domain: string;
+  secondary_domains: string[];
+  experience_level: string;
 }
 
 export interface CVParseResponse {
-  user_id: string
-  skills: Skill[]
-  certifications: Certification[]
-  job_titles: JobTitle[]
-  domain_scores: Record<string, number>
+  user_id: string;
+  skills: Skill[];
+  certifications: Certification[];
+  job_titles: JobTitle[];
+  domain_scores: Record<string, number>;
 }
 
 export interface LearningPathResponse {
-  user_id: string
-  experience_level: string
-  target_role: JobTitle | null
-  total_hours: number
+  user_id: string;
+  experience_level: string;
+  target_role: JobTitle | null;
+  total_hours: number;
   path: {
-    skip: string[]
-    foundation: string[]
-    primary_path: string[]
-    stretch: string[]
-  }
-  domain_scores: Record<string, number>
+    skip: string[];
+    foundation: string[];
+    primary_path: string[];
+    stretch: string[];
+  };
+  domain_scores: Record<string, number>;
 }
 
-let authToken: string | null = null
+export interface UserProfile {
+  id: string;
+  email: string;
+  username: string;
+  full_name: string | null;
+  created_at: string;
+}
 
-export async function getToken(): Promise<string> {
-  if (authToken) return authToken
+export interface TokenResponse {
+  access_token: string;
+  token_type: string;
+  user_id: string;
+  username: string;
+}
 
-  const response = await fetch(`${API_BASE}/api/auth/token`, {
+export async function register(email: string, username: string, password: string, full_name?: string): Promise<TokenResponse> {
+  return apiFetch('/api/auth/register', {
     method: 'POST',
-  })
-  const data = await response.json()
-  authToken = data.access_token as string
-  return authToken
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, username, password, full_name }),
+  });
+}
+
+export async function loginApi(email: string, password: string): Promise<TokenResponse> {
+  return apiFetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+export async function getMe(token?: string): Promise<UserProfile> {
+  return apiFetch('/api/auth/me', {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
 }
 
 export async function parseCV(file: File): Promise<CVParseResponse> {
-  const token = await getToken()
-  const formData = new FormData()
-  formData.append('file', file)
-
-  const response = await fetch(`${API_BASE}/api/parse-cv`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-    body: formData,
-  })
-
-  if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.detail || 'Failed to parse CV')
-  }
-
-  return response.json()
+  const formData = new FormData();
+  formData.append('file', file);
+  return apiFetch('/api/parse-cv', { method: 'POST', body: formData });
 }
 
-export async function getLearnerPath(userId: string): Promise<LearningPathResponse> {
-  const token = await getToken()
+export async function getLearnerPath(): Promise<LearningPathResponse> {
+  return apiFetch('/api/learner-path');
+}
 
-  const response = await fetch(`${API_BASE}/api/learner-path/${userId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
-
-  if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.detail || 'Failed to get learner path')
-  }
-
-  return response.json()
+export function logout() {
+  localStorage.removeItem('pwndora_token');
 }
