@@ -110,7 +110,7 @@ export default function Dashboard() {
             </svg>
             Domain Proficiency
           </h2>
-          <RadarChart domainScores={data.domain_scores} />
+          <RadarChart domainScores={data.domain_scores} targetRole={data.target_role} />
         </div>
 
         <div className="lg:col-span-2 glass-card p-6">

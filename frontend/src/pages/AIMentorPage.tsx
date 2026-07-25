@@ -47,10 +47,10 @@ export default function AIMentorPage() {
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, botMessage]);
-    } catch (error) {
+    } catch (error: any) {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: "I apologize, I'm having trouble processing your request. Please try again.",
+        text: `Error: ${error?.message || "I apologize, I'm having trouble processing your request. Please check if you are logged in and have uploaded your CV."}`,
         isUser: false,
         timestamp: new Date(),
       };
