@@ -14,11 +14,11 @@ const DOMAIN_META: Record<string, { label: string; color: string }> = {
 };
 
 export default function RadarChartComponent({ domainScores }: Props) {
-  const data = Object.entries(domainScores).map(([domain, score]) => ({
-    domain: DOMAIN_META[domain]?.label || domain,
-    score: Math.round(score * 100),
+  const data = Object.entries(DOMAIN_META).map(([domain, meta]) => ({
+    domain: meta.label,
+    score: Math.round((domainScores[domain] || 0) * 100),
     fullMark: 100,
-    fill: DOMAIN_META[domain]?.color || '#0ca5eb',
+    fill: meta.color,
   }));
 
   return (
