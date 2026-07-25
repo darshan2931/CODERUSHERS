@@ -244,11 +244,15 @@ Based on your current profile:
         return self._format_advice(advice, {**user_context, "skills": json.dumps([s for s in skills])})
 
     def _get_skills_from_context(self, context: dict) -> List[dict]:
-        skills_json = context.get("skills", "[]")
-        try:
-            return json.loads(skills_json)
-        except:
-            return []
+        skills_val = context.get("skills", [])
+        if isinstance(skills_val, list):
+            return skills_val
+        if isinstance(skills_val, str):
+            try:
+                return json.loads(skills_val)
+            except Exception:
+                return []
+        return []
 
     def _get_network_advice(self, skills: List[dict], experience_level: str) -> dict:
         learned_network_skills = [s for s in skills if "Network Security" in s.get("domain", "")]
