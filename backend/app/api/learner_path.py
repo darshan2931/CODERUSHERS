@@ -1,6 +1,6 @@
 """API endpoint for learner path generation."""
 import json
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
 
 from ..services.skill_mapper import SkillMapper
@@ -50,3 +50,15 @@ async def get_learner_path(
         path=path_data["path"],
         domain_scores=domain_scores,
     )
+
+@router.get("/skills/{skill_name}")
+async def get_skill_details(skill_name: str, request: Request):
+    taxonomy = getattr(request.app.state, "taxonomy", {})
+    skills = taxonomy.get("skills", [])
+    
+    # Search for the skill (case-insensitive)
+    for skill in skills:
+        if skill.get("name", "").lower() == skill_name.lower():
+            return skill
+            
+    raise HTTPException(status_code=404, detail="Skill not found")

@@ -130,3 +130,18 @@ export async function getAIMentorAdvice(question: string): Promise<AIMentorAdvic
 export function logout() {
   localStorage.removeItem('pwndora_token');
 }
+
+export interface SkillDetails {
+  id: string;
+  name: string;
+  domain: string;
+  difficulty: string;
+  prerequisites: string[];
+  labs: string[];
+  estimated_hours: number;
+  keywords: string[];
+}
+
+export async function getSkillDetails(skillName: string): Promise<SkillDetails> {
+  return apiFetch(`/api/skills/${encodeURIComponent(skillName)}`);
+}

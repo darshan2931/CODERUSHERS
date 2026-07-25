@@ -12,6 +12,7 @@ from .models.learner import LearnerProfile
 from .api.auth import router as auth_router
 from .api.parse_cv import router as parse_cv_router
 from .api.learner_path import router as learner_path_router
+from .api.mentor import router as mentor_router
 from .models.schemas import HealthResponse
 
 
@@ -46,6 +47,7 @@ app.add_middleware(
 app.include_router(auth_router, prefix="/api", tags=["Authentication"])
 app.include_router(parse_cv_router, prefix="/api", tags=["CV Parsing"])
 app.include_router(learner_path_router, prefix="/api", tags=["Learner Path"])
+app.include_router(mentor_router, prefix="/api/ai-mentor", tags=["AI Mentor"])
 
 
 @app.get("/health", response_model=HealthResponse)

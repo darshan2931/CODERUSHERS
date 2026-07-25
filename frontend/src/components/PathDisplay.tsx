@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { getSkillDetails, SkillDetails } from '../services/api';
+
 interface Props {
   path: {
     skip: string[];
@@ -48,6 +51,29 @@ const TIERS = [
 ];
 
 export default function PathDisplay({ path }: Props) {
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [skillData, setSkillData] = useState<SkillDetails | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleSkillClick = async (skillName: string) => {
+    setSelectedSkill(skillName);
+    setLoading(true);
+    setSkillData(null);
+    try {
+      const data = await getSkillDetails(skillName);
+      setSkillData(data);
+    } catch (err) {
+      console.error('Failed to load skill details', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const closeModal = () => {
+    setSelectedSkill(null);
+    setSkillData(null);
+  };
+
   return (
     <div className="space-y-6">
       {TIERS.map((tier) => {
@@ -72,12 +98,13 @@ export default function PathDisplay({ path }: Props) {
             {skills.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 ml-11">
                 {skills.map((skill) => (
-                  <div
+                  <button
                     key={skill}
-                    className="px-4 py-2.5 rounded-xl bg-surface-3/50 border border-white/5 text-sm text-gray-300 hover:bg-surface-3 hover:border-white/10 transition-all duration-200 truncate"
+                    onClick={() => handleSkillClick(skill)}
+                    className="px-4 py-2.5 rounded-xl bg-surface-3/50 border border-white/5 text-sm text-gray-300 hover:bg-surface-3 hover:border-white/10 transition-all duration-200 truncate text-left"
                   >
                     {skill}
-                  </div>
+                  </button>
                 ))}
               </div>
             ) : (
@@ -86,6 +113,86 @@ export default function PathDisplay({ path }: Props) {
           </div>
         );
       })}
+
+      {selectedSkill && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-surface-2 border border-white/10 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-6 border-b border-white/10 flex justify-between items-center bg-surface-1">
+              <h2 className="text-xl font-bold text-white">{selectedSkill}</h2>
+              <button onClick={closeModal} className="text-gray-400 hover:text-white transition-colors">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            
+            <div className="p-6 overflow-y-auto">
+              {loading ? (
+                <div className="flex justify-center items-center py-10">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-neon-green"></div>
+                </div>
+              ) : skillData ? (
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <span className="badge bg-neon-green/10 text-neon-green border-neon-green/20 uppercase tracking-wider">
+                      {skillData.difficulty}
+                    </span>
+                    <span className="text-sm text-gray-400">
+                      ~{skillData.estimated_hours} hours
+                    </span>
+                  </div>
+                  
+                  <div>
+                    <h3 className="text-sm font-semibold text-gray-300 mb-2 uppercase tracking-wider">Domain</h3>
+                    <p className="text-white">{skillData.domain}</p>
+                  </div>
+
+                  {skillData.prerequisites && skillData.prerequisites.length > 0 && (
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-300 mb-2 uppercase tracking-wider">Prerequisites</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {skillData.prerequisites.map((prereq: string) => (
+                          <span key={prereq} className="px-2 py-1 text-xs rounded-md bg-surface-3 text-gray-300">
+                            {prereq}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {skillData.keywords && skillData.keywords.length > 0 && (
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-300 mb-2 uppercase tracking-wider">Keywords</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {skillData.keywords.map((kw: string) => (
+                          <span key={kw} className="px-2 py-1 text-xs rounded-md bg-cyber-400/10 text-cyber-400 border border-cyber-400/20">
+                            {kw}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {skillData.labs && skillData.labs.length > 0 && (
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-300 mb-2 uppercase tracking-wider">Related Labs</h3>
+                      <ul className="list-disc list-inside text-gray-300 space-y-1">
+                        {skillData.labs.map((lab: string) => (
+                          <li key={lab} className="text-sm">{lab}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="py-10 text-center text-gray-400">
+                  <p>Could not load details for this skill.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
