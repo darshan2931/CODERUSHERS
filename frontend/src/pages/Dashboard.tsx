@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getLearnerPath, LearningPathResponse } from '../services/api';
 import RadarChart from '../components/RadarChart';
-import PathDisplay from '../components/PathDisplay';
+import RoadmapTimeline from '../components/RoadmapTimeline';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -11,11 +11,15 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const fetchPath = () => {
     getLearnerPath()
       .then(setData)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchPath();
   }, []);
 
   if (loading) return (
@@ -144,7 +148,7 @@ export default function Dashboard() {
           </svg>
           Your Learning Path
         </h2>
-        <PathDisplay path={data.path} totalHours={data.total_hours} />
+        <RoadmapTimeline pathData={data.path} pathProgress={data.path_progress} onRefresh={fetchPath} />
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from ..models.database import get_db
 from ..models.user import User
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto", bcrypt__identity=None)
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer(auto_error=False)
 
 JWT_SECRET = os.getenv("JWT_SECRET", "pwndora-career-mapper-secret-key-change-in-production")

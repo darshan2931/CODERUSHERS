@@ -42,7 +42,7 @@ export default function AIMentorPage() {
       const advice = await getAIMentorAdvice(input);
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: advice.advice || "I apologize, I'm having trouble processing your request. Please try again.",
+        text: advice.text || "I apologize, I'm having trouble processing your request. Please try again.",
         isUser: false,
         timestamp: new Date(),
       };

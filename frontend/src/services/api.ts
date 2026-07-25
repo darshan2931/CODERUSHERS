@@ -56,6 +56,7 @@ export interface LearningPathResponse {
     primary_path: string[];
     stretch: string[];
   };
+  path_progress: Record<string, string>;
   domain_scores: Record<string, number>;
 }
 
@@ -107,16 +108,7 @@ export async function getLearnerPath(): Promise<LearningPathResponse> {
 }
 
 export interface AIMentorAdvice {
-  advice: string;
-  next_steps: string[];
-  resources: {
-    title: string;
-    url: string;
-    type?: string;
-    estimated_time_hours?: number;
-  }[];
-  project_ideas: string[];
-  certifications: string[];
+  text: string;
 }
 
 export async function getAIMentorAdvice(question: string): Promise<AIMentorAdvice> {
@@ -144,4 +136,8 @@ export interface SkillDetails {
 
 export async function getSkillDetails(skillName: string): Promise<SkillDetails> {
   return apiFetch(`/api/skills/${encodeURIComponent(skillName)}`);
+}
+
+export async function toggleRoadmapStep(skillName: string): Promise<any> {
+  return apiFetch(`/api/roadmap/toggle/${encodeURIComponent(skillName)}`, { method: 'POST' });
 }
