@@ -29,8 +29,8 @@ async def get_learner_path(
     job_titles = json.loads(profile.job_titles_json)
     domain_scores = json.loads(profile.domain_scores_json)
 
-    generator = PathGenerator()
-    path_data = generator.generate_path(skills, certifications, job_titles, domain_scores)
+    generator = PathGenerator(skill_mapper.taxonomy)
+    path_data = generator.generate_path(skills, domain_scores, job_titles)
 
     profile.experience_level = path_data["experience_level"]
     profile.target_role_id = path_data["target_role"]["id"] if path_data["target_role"] else None
